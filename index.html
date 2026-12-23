@@ -1149,7 +1149,7 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
   /* ================= v30: 바탕화면 앱 설치 ================= */
   var deferredPrompt = null;
   var installInstalledFlag = false;
-  var INSTALL_URL = 'https://kgshin001-glitc.github.io/shinpro-edu/';
+  var INSTALL_URL = 'https://kgshin001-glitc.github.io/shinpro-parkgolf-scoreca/';
   function isStandaloneApp(){
     try {
       if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
@@ -1244,7 +1244,7 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
         el('div', { class: 'ig-kakao-big', text: '지금 카카오톡 안에서 열려 있어 바로 깔리지 않아요.' }),
         (env.kakao && env.android) ? el('a', {
           class: 'ig-chromebtn',
-          href: 'intent://kgshin001-glitc.github.io/shinpro-edu/#Intent;scheme=https;package=com.android.chrome;end',
+          href: 'intent://kgshin001-glitc.github.io/shinpro-parkgolf-scoreca/#Intent;scheme=https;package=com.android.chrome;end',
           text: '🌐 크롬으로 바로 열기'
         }) : null,
         el('div', { class: 'ig-kakao-line', text: (env.kakao && env.android)
