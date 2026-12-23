@@ -460,6 +460,12 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
 .install-btn .ib-text{min-width:0;display:flex;flex-direction:column;gap:2px}
 .install-btn .ib-main{font-family:Jua,Pretendard,sans-serif;font-size:20px;font-weight:800;line-height:1.25;letter-spacing:-.2px;word-break:keep-all}
 .install-btn .ib-sub{font-size:14.5px;font-weight:700;line-height:1.35;color:rgba(27,42,14,.82);word-break:keep-all}
+/* ---------- v3: 지인에게 교육안내 전달하기 버튼 (브라우저·설치 앱 모두 항상 표시) ---------- */
+.share-btn{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:13px 14px;border-radius:18px;border:2px solid #d9a92f;background:linear-gradient(135deg,#fffdf6,#f1e4bf);color:#0f3d24;text-align:left;box-shadow:0 10px 20px -14px rgba(0,0,0,.5)}
+.share-btn:active{transform:scale(.985)}
+.share-btn .sb-text{min-width:0;display:flex;flex-direction:column;gap:2px}
+.share-btn .sb-main{font-family:Jua,Pretendard,sans-serif;font-size:20px;font-weight:800;line-height:1.25;letter-spacing:-.2px;word-break:keep-all}
+.share-btn .sb-sub{font-size:14.5px;font-weight:700;line-height:1.35;color:rgba(15,61,36,.82);word-break:keep-all}
 .ig-kakao{margin-top:12px;padding:14px;border-radius:16px;background:#ffe2d3;border:2.5px solid #d9481f;color:#5a1a08}
 .ig-kakao-big{font-family:Jua,Pretendard,sans-serif;font-size:21px;line-height:1.35;word-break:keep-all}
 .ig-kakao-line{margin-top:8px;font-size:18px;font-weight:800;line-height:1.5;word-break:keep-all}
@@ -533,6 +539,12 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
       <span class="ib-text">
         <span class="ib-main">📲 내 폰 바탕화면에 앱 깔기</span>
         <span class="ib-sub">홈 화면에 아이콘을 두면 앱처럼 바로 열려요</span>
+      </span>
+    </button>
+    <button class="share-btn" type="button" id="shareEduBtn" aria-label="📤 지인에게 교육안내 전달하기">
+      <span class="sb-text">
+        <span class="sb-main">📤 지인에게 교육안내 전달하기</span>
+        <span class="sb-sub">카톡·문자로 교육안내 주소를 바로 보낼 수 있어요</span>
       </span>
     </button>
   </div>
@@ -1292,6 +1304,46 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
   var installBtn = byId('installBtn');
   if (installBtn) installBtn.addEventListener('click', doInstall);
   refreshInstallBtn();
+  /* ================= v3: 지인에게 교육안내 전달하기 (공유 시트 · 클립보드 폴백) ================= */
+  var SHARE_TITLE = '신프로 아카데미 2027 파크골프교실 교육안내';
+  var SHARE_TEXT = '신프로 아카데미 2027 파크골프 교육안내와 온라인 신청서입니다.';
+  var SHARE_URL = INSTALL_URL;
+  function shareEduText(){
+    return [SHARE_TITLE, SHARE_TEXT, SHARE_URL].join('\n');
+  }
+  function shareEduCopyFallback(){
+    var text = shareEduText();
+    function done(ok){
+      if (ok) toast('교육안내 전달 문구를 복사했어요! 카톡·문자에 붙여넣기 하세요.', 3400);
+      else toast('복사가 안 됐어요. 주소를 직접 보내 주세요: ' + SHARE_URL, 4000);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(legacyCopy(text)); });
+        return;
+      }
+    } catch (e) {}
+    done(legacyCopy(text));
+  }
+  function doShareEdu(){
+    if (navigator.share){
+      try {
+        var p = navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL });
+        if (p && typeof p.then === 'function'){
+          p.then(function(){}, function(err){
+            if (err && err.name === 'AbortError') return;
+            shareEduCopyFallback();
+          });
+        }
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+    }
+    shareEduCopyFallback();
+  }
+  var shareEduBtn = byId('shareEduBtn');
+  if (shareEduBtn) shareEduBtn.addEventListener('click', doShareEdu);
 })();
 </script>
 <script>
