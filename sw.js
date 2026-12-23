@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shinpro-edu-v1';
+const CACHE_NAME = 'shinpro-edu-v2';
 const ASSETS = [
   './',
   './index.html',
