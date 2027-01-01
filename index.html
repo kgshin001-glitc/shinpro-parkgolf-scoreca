@@ -457,16 +457,17 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
 }
 
 /* ---------- v30: 바탕화면 앱 설치 버튼 · 안내 시트 ---------- */
-.install-btn{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:12px 14px;border-radius:18px;border:2px solid #d9a92f;background:linear-gradient(135deg,#ffe08a,#f4b942);color:#1b2a0e;text-align:left;box-shadow:0 10px 20px -14px rgba(0,0,0,.5)}
+/* v9: 설치·전달하기 두 버튼도 위 신청서·전화·문자 버튼과 같은 가운데 정렬(아이콘+제목 줄·부제 모두) */
+.install-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:10px;padding:12px 14px;border-radius:18px;border:2px solid #d9a92f;background:linear-gradient(135deg,#ffe08a,#f4b942);color:#1b2a0e;text-align:center;box-shadow:0 10px 20px -14px rgba(0,0,0,.5)}
 .install-btn[hidden]{display:none}
 .install-btn:active{transform:scale(.985)}
-.install-btn .ib-text{min-width:0;display:flex;flex-direction:column;gap:2px}
+.install-btn .ib-text{min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
 .install-btn .ib-main{font-family:Jua,Pretendard,sans-serif;font-size:20px;font-weight:800;line-height:1.25;letter-spacing:-.2px;word-break:keep-all}
 .install-btn .ib-sub{font-size:14.5px;font-weight:700;line-height:1.35;color:rgba(27,42,14,.82);word-break:keep-all}
 /* ---------- v3: 지인에게 교육안내 전달하기 버튼 (브라우저·설치 앱 모두 항상 표시) ---------- */
-.share-btn{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:13px 14px;border-radius:18px;border:2px solid #d9a92f;background:linear-gradient(135deg,#fffdf6,#f1e4bf);color:#0f3d24;text-align:left;box-shadow:0 10px 20px -14px rgba(0,0,0,.5)}
+.share-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:10px;padding:13px 14px;border-radius:18px;border:2px solid #d9a92f;background:linear-gradient(135deg,#fffdf6,#f1e4bf);color:#0f3d24;text-align:center;box-shadow:0 10px 20px -14px rgba(0,0,0,.5)}
 .share-btn:active{transform:scale(.985)}
-.share-btn .sb-text{min-width:0;display:flex;flex-direction:column;gap:2px}
+.share-btn .sb-text{min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
 .share-btn .sb-main{font-family:Jua,Pretendard,sans-serif;font-size:20px;font-weight:800;line-height:1.25;letter-spacing:-.2px;word-break:keep-all}
 .share-btn .sb-sub{font-size:14.5px;font-weight:700;line-height:1.35;color:rgba(15,61,36,.82);word-break:keep-all}
 .ig-kakao{margin-top:12px;padding:14px;border-radius:16px;background:#ffe2d3;border:2.5px solid #d9481f;color:#5a1a08}
