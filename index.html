@@ -518,7 +518,7 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
 .sc-qr img{display:block;width:min(210px,62vw);height:auto;aspect-ratio:1/1;border-radius:12px;border:1px solid var(--line-2);background:#fff}
 .sc-qr figcaption{font-size:15.5px;font-weight:700;line-height:1.4;color:var(--deep);text-align:center;word-break:keep-all}
 .sc-actions{display:grid;gap:9px}
-.sc-openbtn,.sc-copybtn,.place-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;padding:10px 12px;border-radius:15px;font-family:inherit;font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.28;text-align:center;text-decoration:none;word-break:keep-all}
+.sc-openbtn,.sc-copybtn,.place-btn,.place-copybtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;padding:10px 12px;border-radius:15px;font-family:inherit;font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.28;text-align:center;text-decoration:none;word-break:keep-all}
 .sc-openbtn{background:linear-gradient(160deg,#154f30 0%,#0f3d24 55%,#0a2b19 100%);border:2px solid var(--gold);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.14),0 10px 18px -12px rgba(15,61,36,.6)}
 .sc-copybtn{border:2px solid var(--deep);background:var(--card-2);color:var(--deep);cursor:pointer}
 .sc-openbtn:active,.sc-copybtn:active{transform:translateY(1px)}
@@ -529,8 +529,8 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
 /* ---------- v10: 교육장 찾아가기 (휘닉스스크린 파크골프 · 네이버지도/카카오맵 · 주소 복사) ---------- */
 .place-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 16px 16px}
 .place-ico{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:#e9f2ea;border:1px solid #cfe0d2;font-size:28px;line-height:1}
-.place-kicker{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:999px;background:var(--deep);color:var(--gold-2);font-size:16px;font-weight:800;letter-spacing:.03em;line-height:1.4}
-.place-name{margin-top:8px;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:var(--deep);word-break:keep-all}
+.place-kicker{display:inline-block;margin-top:10px;padding:6px 18px;border-radius:999px;background:var(--deep);color:var(--gold-2);font-size:18px;font-weight:800;letter-spacing:.04em;line-height:1.35}
+.place-name{margin-top:10px;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:var(--deep);word-break:keep-all}
 .place-addr{margin-top:6px;font-size:20px;font-weight:800;letter-spacing:-.015em;line-height:1.45;color:var(--text);word-break:keep-all}
 .place-note{margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--card-2);border:1px solid var(--line);font-size:17.5px;font-weight:700;line-height:1.45;color:var(--muted);word-break:keep-all;text-wrap:balance}
 .place-actions{display:grid;gap:9px;width:100%;margin-top:14px}
@@ -538,7 +538,7 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
 .place-kakao{background:linear-gradient(135deg,#ffe08a,#f4b942);border:2px solid #d9a92f;color:#1b2a0e;box-shadow:0 2px 0 rgba(0,0,0,.14),0 10px 18px -12px rgba(0,0,0,.4)}
 .place-btn:active{transform:translateY(1px)}
 .place-btn svg{width:22px;height:22px;flex:none}
-.place-copybtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;margin-top:10px;padding:8px 18px;border-radius:13px;border:1.5px solid var(--line);background:var(--card-2);color:var(--deep);font-family:inherit;font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.25;cursor:pointer}
+.place-copybtn{border:2px solid var(--deep);background:var(--card-2);color:var(--deep);cursor:pointer}
 .place-copybtn:active{transform:translateY(1px)}
 .place-status{margin:8px 0 0;font-size:15.5px;font-weight:800;line-height:1.45;color:var(--grass);word-break:keep-all}
 .place-status:empty{display:none}
@@ -547,7 +547,7 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
 @media (max-width:359px){
   .ap-formbtn{font-size:17px;padding:10px 10px}
   .foot-link,.call-strip,.zoom-bar{font-size:18px}
-  .ap-dlbtn,.ap-copybtn,.ap-smsbtn,.sc-openbtn,.sc-copybtn,.place-btn,.ig-copybtn,.ig-closebtn{font-size:18px}
+  .ap-dlbtn,.ap-copybtn,.ap-smsbtn,.sc-openbtn,.sc-copybtn,.place-btn,.place-copybtn,.ig-copybtn,.ig-closebtn{font-size:18px}
   .place-status,.sc-status{font-size:15px}
 }
 
@@ -931,8 +931,8 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
         <div class="place-actions">
           <a class="place-btn place-naver" href="https://map.naver.com/p/entry/place/1430283978" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></svg>네이버 지도 열기</a>
           <a class="place-btn place-kakao" href="https://place.map.kakao.com/39371084" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.6"/></svg>카카오맵 열기</a>
+          <button type="button" class="place-copybtn" id="placeAddrCopyBtn">📋 주소 복사</button>
         </div>
-        <button type="button" class="place-copybtn" id="placeAddrCopyBtn">📋 주소 복사</button>
         <p class="place-status" id="placeAddrStatus" role="status" aria-live="polite"></p>
       </div>
     </section>
