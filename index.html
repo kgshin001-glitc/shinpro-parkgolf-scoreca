@@ -527,10 +527,10 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
 .sc-status:empty{display:none}
 
 /* ---------- v10: 교육장 찾아가기 (휘닉스스크린 파크골프 · 네이버지도/카카오맵 · 주소 복사) ---------- */
-.place-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 16px 16px}
-.place-ico{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:#e9f2ea;border:1px solid #cfe0d2;font-size:28px;line-height:1}
-.place-kicker{display:inline-block;margin-top:10px;padding:6px 18px;border-radius:999px;background:var(--deep);color:var(--gold-2);font-size:18px;font-weight:800;letter-spacing:.04em;line-height:1.35}
-.place-name{margin-top:10px;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:var(--deep);word-break:keep-all}
+.place-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 16px 16px}
+.place-kicker{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:0;padding:6px 18px;border-radius:999px;background:var(--deep);color:var(--gold-2);font-size:18px;font-weight:800;letter-spacing:.04em;line-height:1.35}
+.place-pin{display:inline-block;flex:none;font-size:19px;line-height:1;letter-spacing:0}
+.place-name{margin-top:12px;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:var(--deep);word-break:keep-all}
 .place-addr{margin-top:6px;font-size:20px;font-weight:800;letter-spacing:-.015em;line-height:1.45;color:var(--text);word-break:keep-all}
 .place-note{margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--card-2);border:1px solid var(--line);font-size:17.5px;font-weight:700;line-height:1.45;color:var(--muted);word-break:keep-all;text-wrap:balance}
 .place-actions{display:grid;gap:9px;width:100%;margin-top:14px}
@@ -923,8 +923,7 @@ table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight
         <h2 id="place-title">교육장 찾아가기</h2>
       </div>
       <div class="card place-card">
-        <span class="place-ico" aria-hidden="true">📍</span>
-        <span class="place-kicker">교육 장소</span>
+        <span class="place-kicker"><span class="place-pin" aria-hidden="true">📍</span>교육 장소</span>
         <strong class="place-name">휘닉스스크린 파크골프</strong>
         <p class="place-addr" id="placeAddr">안산시 단원구 원포공원1로 35, <span class="nw">제일프라자 401호</span></p>
         <p class="place-note">🅿️ 제일프라자 건물 지하주차장 이용 가능</p>
