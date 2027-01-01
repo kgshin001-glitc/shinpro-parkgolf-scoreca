@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0f3d24">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="신프로아카데미">
+<meta name="application-name" content="신프로아카데미">
+<meta name="description" content="신프로 아카데미 파크골프교실 교육 안내 — 27년 신프로 아카데미 교육일정표(총 8회 수업), 입문과정, 지도자과정(파크골프지도자 1급·파크골프강사 1급), 심판과정(심판 2급), 온라인 교육신청서·신청서 양식 다운로드, 교육 문의 010-9094-7247">
+<title>신프로아카데미</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:#f1ebdb;color:#16281c;
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:19px;line-height:1.62;font-weight:500;
+  word-break:keep-all;overflow-wrap:anywhere;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  padding-bottom:calc(88px + env(safe-area-inset-bottom));
+}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+img{max-width:100%}
+:focus-visible{outline:3px solid #d4a017;outline-offset:2px;border-radius:6px}
+
+:root{
+  --deep:#0f3d24;--deep-2:#0a2b19;--green:#1b5e35;
+  --gold:#c9a227;--gold-2:#e8c468;--gold-ink:#7a5600;
+  --bg:#f1ebdb;--card:#fffdf6;--card-2:#fbf6e6;
+  --text:#16281c;--muted:#47594b;--line:#d9ccab;--line-2:#e8dfc7;
+  --shadow:0 2px 0 rgba(15,61,36,.05),0 12px 24px -18px rgba(15,61,36,.55);
+  --r:18px;
+  --card-3:#f1ead5;--on-deep:#fffdf6;--num:#0f3d24;--grass:#1b5e35;--grass-2:#2f7a3c;--flag:#b23a1f;--over:#b23a1f;--under:#1f6e8c;
+}
+
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+/* ---------- hero (유화 대문사진 + 하단 스크림 + 오버레이 타이틀) ---------- */
+.hero{
+  position:relative;overflow:hidden;background:#0b2a1a;color:#fff;
+}
+.hero-bg{
+  display:block;width:100%;height:clamp(360px,96vw,520px);
+  object-fit:cover;object-position:center 8%;
+}
+.hero-scrim{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(6,26,15,.30) 0%,rgba(6,26,15,.10) 14%,rgba(6,26,15,0) 30%,rgba(6,26,15,.50) 48%,rgba(6,26,15,.88) 66%,rgba(6,26,15,.94) 100%);
+}
+.hero-in{position:absolute;left:0;right:0;bottom:0;padding-bottom:14px}
+/* v35: 배지 글씨·테두리 삭제, 아이콘만 제목 첫 줄 '신프로 아카데미' 앞에 배치 */
+.hero-title-top{
+  display:inline-flex;align-items:center;gap:10px;max-width:100%;
+  vertical-align:middle;
+}
+.hero-title-top > span{min-width:0}
+.hero-title-icon{
+  flex:none;display:block;width:44px;height:44px;border-radius:10px;object-fit:cover;
+  border:1.5px solid rgba(232,196,86,.55);
+  box-shadow:0 1px 4px rgba(0,0,0,.4);
+}
+.hero h1{
+  font-size:clamp(30px,8.6vw,44px);line-height:1.16;font-weight:800;
+  letter-spacing:-.025em;margin:0 0 8px;color:#fff;
+  text-shadow:0 2px 10px rgba(0,0,0,.45);
+}
+.hero h1 .gold{color:var(--gold-2)}
+.hero-sub{
+  font-size:clamp(16.5px,4.5vw,20px);line-height:1.42;font-weight:800;
+  color:#ffe9a8;margin:0;letter-spacing:-.01em;
+  text-shadow:0 1px 8px rgba(0,0,0,.55);
+}
+.hero-cta{
+  background:linear-gradient(180deg,#071d12 0%,#0f3d24 46%,#0a2b19 100%);
+  color:#fff;padding:16px 0 18px;border-bottom:5px solid var(--gold);
+}
+.contact-row{display:grid;gap:10px}
+@media (min-width:560px){.contact-row{grid-template-columns:1fr 1fr}}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  min-height:60px;padding:12px 14px;border-radius:16px;
+  text-decoration:none;font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.2;
+  box-shadow:0 2px 0 rgba(0,0,0,.18),0 10px 18px -12px rgba(0,0,0,.5);
+  transition:transform .12s ease,filter .12s ease;
+}
+.btn:active{transform:translateY(1px);filter:brightness(.97)}
+.btn svg{width:25px;height:25px;flex:none}
+.btn span{display:inline-flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.2em .45em}
+.btn .num{font-size:21.5px;letter-spacing:.01em;white-space:nowrap}
+.btn-call{background:linear-gradient(180deg,#f3d27a,#e2b94d);color:#142818;border:2px solid #f8e3a6}
+.btn-sms{background:#fffdf6;color:#0f3d24;border:2px solid #fffdf6}
+.btn-sms .num{color:#1b5e35}
+
+/* ---------- sections ---------- */
+main{padding:6px 0 26px}
+.section{margin-top:24px}
+.sec-head{margin:0 0 12px}
+.sec-kicker{
+  display:inline-block;margin:0 0 7px;padding:4px 12px;border-radius:999px;
+  background:var(--deep);color:var(--gold-2);font-size:16.5px;font-weight:800;
+  letter-spacing:.03em;line-height:1.35;
+}
+.sec-head h2{
+  font-size:clamp(24px,6.6vw,31px);line-height:1.3;font-weight:800;
+  letter-spacing:-.025em;color:var(--deep);
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:16px;
+}
+.card + .card, .card + .block, .block + .card, .block + .block{margin-top:12px}
+.sub-title{
+  display:flex;align-items:center;gap:9px;margin:0 0 10px;
+  font-size:21px;font-weight:800;letter-spacing:-.015em;line-height:1.3;color:var(--deep);
+}
+.sub-title::before{content:"";flex:none;width:7px;height:22px;border-radius:4px;background:var(--gold)}
+
+/* ---------- schedule image ---------- */
+.sched-img-btn{
+  display:block;width:100%;padding:0;border:2px solid var(--gold);border-radius:16px;
+  overflow:hidden;background:#fff;text-align:center;cursor:zoom-in;
+  box-shadow:0 2px 0 rgba(15,61,36,.05),0 16px 28px -20px rgba(15,61,36,.7);
+}
+.sched-img-btn img{display:block;width:100%;height:auto}
+.poster-btn{margin-top:14px}
+.zoom-bar{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:52px;padding:8px 12px;background:var(--deep);
+  color:#ffe9a8;font-size:18.5px;font-weight:800;letter-spacing:-.01em;line-height:1.25;
+}
+
+/* ---------- key facts ---------- */
+.keyfacts{list-style:none;display:grid;gap:10px;margin-top:12px}
+.keyfacts li{
+  display:flex;align-items:flex-start;gap:12px;padding:12px 14px;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+}
+.kf-ico{
+  flex:none;width:44px;height:44px;border-radius:13px;background:#e9f2ea;
+  border:1px solid #cfe0d2;display:grid;place-items:center;font-size:23px;line-height:1;
+}
+.kf-body{min-width:0;flex:1}
+.kf-label{display:block;font-size:16.5px;font-weight:800;color:var(--green);line-height:1.35;letter-spacing:.01em}
+.kf-value{display:block;font-size:20px;font-weight:800;color:var(--text);line-height:1.45;letter-spacing:-.015em;margin-top:1px}
+.kf-value.hl{color:#0f4d28;font-size:21.5px}
+.kf-value.kf-addr{font-size:19px;line-height:1.5}
+.nw{white-space:nowrap}
+.kf-sub{display:block;font-size:17.5px;font-weight:600;color:var(--muted);line-height:1.45;margin-top:1px}
+
+/* ---------- notices ---------- */
+.notice{
+  margin-top:10px;padding:11px 13px;border-radius:13px;
+  background:#fff6d6;border:1px solid #e5c45f;
+  color:#5a4300;font-size:17.5px;font-weight:700;line-height:1.52;letter-spacing:-.01em;
+}
+
+/* ---------- table ---------- */
+.card-flush{padding:0;overflow:hidden}
+.table-wrap{overflow-x:auto}
+table.sess{width:100%;border-collapse:collapse;table-layout:fixed}
+table.sess col.c-no{width:76px}
+table.sess th{
+  background:var(--deep);color:#fff;font-size:17.5px;font-weight:800;
+  padding:11px 8px;text-align:center;letter-spacing:.01em;line-height:1.3;
+}
+table.sess td{
+  padding:11px 10px;border-top:1px solid var(--line-2);
+  font-size:18px;line-height:1.48;font-weight:600;vertical-align:middle;
+}
+table.sess tbody tr:nth-child(even) td:not(.no){background:#fcf8ec}
+table.sess td.no{
+  text-align:center;background:#eef6ef;color:var(--deep);
+  font-size:19.5px;font-weight:800;line-height:1.25;
+}
+table.sess td.no small{display:block;margin-top:1px;font-size:16.5px;font-weight:700;color:#486249}
+.field-tag{
+  display:inline-block;padding:0 7px;border-radius:8px;background:#e1f0e4;
+  border:1px solid #9cc7a4;color:#0e5a2a;font-size:17px;font-weight:800;white-space:nowrap;
+}
+
+/* ---------- lists ---------- */
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.chips li{
+  display:inline-flex;align-items:center;min-height:40px;padding:5px 13px;
+  border-radius:999px;background:#eef6ef;border:1px solid #c4dac8;
+  color:#124424;font-size:18px;font-weight:800;line-height:1.3;
+}
+.body-text{font-size:18.5px;line-height:1.62;font-weight:600;color:var(--text)}
+.body-text.muted{color:var(--muted);font-size:17.5px}
+.body-text strong{font-weight:800;color:var(--deep)}
+.bullets{list-style:none;display:grid;gap:9px}
+.bullets li{position:relative;padding-left:22px;font-size:18.5px;line-height:1.56;font-weight:600}
+.bullets li::before{
+  content:"";position:absolute;left:4px;top:.58em;width:8px;height:8px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 0 2px rgba(201,162,39,.22);
+}
+.bullets li strong{font-weight:800;color:var(--deep)}
+
+/* ---------- fee ---------- */
+.fee-card{
+  background:linear-gradient(180deg,#fff9e6,#fdf2cf);
+  border:2px solid var(--gold);border-radius:var(--r);padding:16px;
+  box-shadow:0 2px 0 rgba(15,61,36,.05),0 14px 24px -20px rgba(122,86,0,.6);
+}
+.fee-line{
+  padding:11px 13px;border-radius:13px;background:#fffdf6;border:1px solid #e6cc7c;
+  font-size:19px;font-weight:700;line-height:1.52;margin-bottom:10px;
+}
+.fee-line strong{font-weight:800;color:#8a3a00}
+.fee-line.fee-acct{background:#f4faf1;border-color:#a9cba9;font-size:17px}
+.fee-line.fee-acct strong{color:var(--deep)}
+.fee-card p{font-size:18px;line-height:1.6;font-weight:600;color:#3f3a22}
+.fee-card p strong{font-weight:800;color:#7a2d00}
+
+/* ---------- call strip ---------- */
+.call-strip{
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  min-height:62px;margin-top:12px;padding:12px 14px;border-radius:16px;
+  background:var(--deep);color:#fff;text-decoration:none;
+  font-size:19.5px;font-weight:800;line-height:1.3;letter-spacing:-.01em;
+  border:2px solid var(--gold);
+  box-shadow:0 2px 0 rgba(15,61,36,.2),0 12px 20px -14px rgba(15,61,36,.7);
+}
+.call-strip svg{width:24px;height:24px;flex:none;color:var(--gold-2)}
+.call-strip .num{font-size:22.5px;color:var(--gold-2);letter-spacing:.01em;white-space:nowrap}
+.call-strip:active{transform:translateY(1px)}
+
+/* ---------- profile ---------- */
+.profile-card{
+  background:linear-gradient(165deg,#154f30,#0f3d24 60%,#0a2d1a);
+  color:#fff;border:2px solid var(--gold);padding:18px 16px;
+}
+.profile-kicker{
+  display:inline-block;margin-bottom:8px;padding:3px 11px;border-radius:999px;
+  background:var(--gold-2);color:#1b2a1d;font-size:16.5px;font-weight:800;line-height:1.4;
+}
+.profile-name{font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-bottom:12px;color:#fff}
+.profile-name small{font-size:18px;font-weight:700;color:#f3d98f;margin-left:6px;letter-spacing:0}
+.profile-card .bullets li{color:#f1f6f2;font-size:18.5px;padding-top:2px;padding-bottom:2px}
+.profile-card .bullets li strong{color:#fff}
+.profile-card .bullets li::before{background:var(--gold-2);box-shadow:0 0 0 2px rgba(232,196,104,.25)}
+
+/* ---------- course ---------- */
+.course-head{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.course-no{
+  flex:none;width:42px;height:42px;border-radius:50%;background:var(--deep);color:var(--gold-2);
+  display:grid;place-items:center;font-size:21px;font-weight:800;line-height:1;
+  border:2px solid var(--gold);
+}
+.course-head h3{font-size:24.5px;font-weight:800;letter-spacing:-.02em;line-height:1.28;color:var(--deep)}
+.course-sub{
+  margin:0 0 4px 54px;font-size:18px;font-weight:800;color:var(--green);letter-spacing:-.01em;line-height:1.4;
+}
+.spec{margin:6px 0 0}
+.spec > div{padding:10px 0;border-top:1px solid var(--line-2)}
+.spec > div:first-child{border-top:0}
+.spec dt{font-size:16.5px;font-weight:800;color:var(--green);line-height:1.35;letter-spacing:.01em}
+.spec dd{margin-top:2px;font-size:19px;font-weight:600;line-height:1.52}
+.spec dd .price-inline{font-size:22px;font-weight:800;color:#7a2d00}
+.spec dd .em{font-weight:800;color:var(--deep)}
+.spec dd a{color:#0f4d28;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.spec-note{display:block;margin-top:2px;font-size:17px;font-weight:600;color:var(--muted);line-height:1.5}
+.acct-line{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line-2);font-size:17px;font-weight:700;line-height:1.5;color:var(--deep);letter-spacing:-.01em;word-break:keep-all}
+.acct-line b{font-weight:800}
+.acct-num,.acct-holder{white-space:nowrap}
+.mini-title{
+  display:flex;align-items:center;gap:8px;margin:14px 0 8px;padding-top:13px;
+  border-top:2px dashed var(--line);font-size:19px;font-weight:800;color:var(--deep);line-height:1.35;
+}
+.mini-title::before{content:"▸";color:var(--gold);font-weight:800}
+.sched-list{list-style:none;display:grid;gap:7px}
+.sched-list li{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;
+  padding:9px 12px;border-radius:12px;background:#f5f1e3;border:1px solid var(--line-2);
+  font-size:18px;line-height:1.45;
+}
+.sched-list .wk{flex:0 0 auto;min-width:112px;font-weight:800;color:var(--deep)}
+.sched-list .when{flex:1 1 180px;font-weight:600}
+.sched-list .when em{font-style:normal;font-weight:800;color:#0f5a2c}
+
+.cert-box{
+  margin-top:14px;padding:13px 13px 12px;border-radius:14px;
+  background:#f3f7f1;border:1px solid #c6d9c9;
+}
+.cert-box .mini-title{margin:0 0 6px;padding-top:0;border-top:0;font-size:18.5px}
+.cert-box .spec > div{padding:7px 0;border-top:1px dashed #c9d8cb}
+.cert-box .spec dd{font-size:18px}
+.fine{margin-top:9px;font-size:17px;line-height:1.52;font-weight:600;color:var(--muted)}
+
+/* ---------- footer ---------- */
+.foot{margin-top:26px;padding:0 0 22px}
+.foot .links{display:grid;gap:10px}
+.foot-link{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  min-height:60px;padding:12px 14px;border-radius:16px;
+  background:var(--card);border:2px solid var(--deep);color:var(--deep);
+  text-decoration:none;font-size:19.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3;
+  box-shadow:var(--shadow);
+}
+.foot-link svg{width:23px;height:23px;flex:none;color:var(--green)}
+.foot-link:active{transform:translateY(1px)}
+.foot-link.alt{background:var(--deep);color:#fff;border-color:var(--gold)}
+.foot-link.alt svg{color:var(--gold-2)}
+.copy{margin-top:16px;text-align:center;font-size:16.5px;font-weight:600;color:var(--muted);line-height:1.5}
+
+/* ---------- quick bar (mobile) ---------- */
+.quickbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  display:none;padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(255,253,246,.97);border-top:3px solid var(--gold);
+  box-shadow:0 -6px 18px -12px rgba(15,61,36,.55);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.quickbar-in{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:760px;margin:0 auto}
+.qb-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  min-height:56px;padding:6px 8px;border-radius:14px;text-decoration:none;
+  font-size:18px;font-weight:800;line-height:1.22;letter-spacing:-.01em;
+}
+.qb-btn svg{width:20px;height:20px;flex:none}
+.qb-btn .qb-top{display:inline-flex;align-items:center;gap:6px}
+.qb-btn .qb-num{font-size:16.5px;font-weight:800;letter-spacing:.01em;white-space:nowrap}
+.qb-call{background:linear-gradient(180deg,#f3d27a,#e2b94d);color:#142818;border:1.5px solid #d9b04a}
+.qb-sms{background:var(--deep);color:#fff;border:1.5px solid var(--deep)}
+.qb-sms .qb-num{color:var(--gold-2)}
+
+@media (max-width:639px){
+  .quickbar{display:block}
+}
+@media (min-width:640px){
+  body{padding-bottom:24px}
+  .hero-bg{height:clamp(600px,62vw,1200px)}
+  .hero-title-top{gap:14px}
+  .hero-title-icon{width:60px;height:60px;border-radius:14px}
+}
+@media (max-width:359px){
+  body{font-size:18px}
+  .table-wrap table.sess td{font-size:17px;padding:10px 8px}
+  .btn{font-size:18px;padding:10px 10px}
+  .btn .num{font-size:19px}
+}
+
+/* ---------- zoom modal ---------- */
+.modal{position:fixed;inset:0;z-index:1000;background:#08180f;display:flex;flex-direction:column}
+.modal[hidden]{display:none}
+.modal-top{
+  flex:none;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  padding:10px 12px;background:var(--deep);border-bottom:2px solid var(--gold);
+  padding-top:calc(10px + env(safe-area-inset-top));
+}
+.modal-top strong{font-size:17px;font-weight:800;color:#ffe9a8;letter-spacing:-.01em;line-height:1.3}
+.modal-tools{display:flex;gap:8px;margin-left:auto}
+.mbtn{
+  min-height:46px;padding:0 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.55);
+  background:transparent;color:#fff;font-size:16.5px;font-weight:800;line-height:1;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+}
+.mbtn-close{background:var(--gold-2);color:#142818;border-color:var(--gold-2)}
+.modal-body{
+  flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;
+  padding:10px;background:#0b2115;text-align:center;
+}
+.modal-body img{
+  display:block;width:100%;max-width:1109px;height:auto;margin:0 auto;
+  border-radius:10px;background:#fff;
+}
+.modal-body.zoomed{text-align:left}
+.modal-body.zoomed img{width:200%;max-width:none}
+.modal-foot{
+  flex:none;padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+  background:#08180f;text-align:center;
+}
+.modal-foot a{
+  display:inline-flex;align-items:center;min-height:44px;padding:6px 10px;
+  color:var(--gold-2);font-size:17px;font-weight:700;text-decoration:underline;text-underline-offset:3px;
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,.call-strip,.foot-link{transition:none}
+}
+@media print{
+  .quickbar,.modal,.zoom-bar{display:none !important}
+  body{background:#fff;padding-bottom:0}
+  .card,.keyfacts li{box-shadow:none}
+}
+/* ---------- v23: 교육신청서 (온라인 신청·양식 다운로드·간편 작성) ---------- */
+/* v4: 신청 버튼 1줄 고정 — 320~430px 어떤 폭에서도 줄바꿈 없이 한 줄, 폭에 따라 글자 크기 자동 조절 */
+.ap-formbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;padding:10px clamp(10px,3vw,14px);border-radius:16px;background:linear-gradient(180deg,#ffe9a0,#f1cd68);color:#1b2a1d;text-decoration:none;font-size:clamp(14px,4.2vw,19px);font-weight:900;letter-spacing:-.01em;line-height:1.28;text-align:center;word-break:keep-all;white-space:nowrap;border:2px solid #fff3c4;box-shadow:0 2px 0 rgba(0,0,0,.18),0 10px 18px -12px rgba(0,0,0,.45)}
+.ap-formbtn:active{transform:translateY(1px);filter:brightness(.97)}
+.ap-guidebtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:9px 14px;border-radius:14px;background:rgba(255,255,255,.11);border:1.5px solid rgba(255,209,102,.55);color:#fff;text-decoration:none;font-size:17px;font-weight:800;line-height:1.3;text-align:center;word-break:keep-all}
+.ap-guidebtn:active{transform:translateY(1px)}
+.ap-card{margin-top:10px}
+.ap-title{margin:0 0 8px;font-family:Jua,Pretendard,sans-serif;font-size:20px;font-weight:400;line-height:1.3;color:var(--text);word-break:keep-all}
+.ap-desc{margin:0 0 10px;font-size:16.5px;line-height:1.58;font-weight:600;color:var(--text);word-break:keep-all}
+.ap-desc strong,.ap-desc b{font-weight:800;color:var(--deep)}
+.ap-small{margin:8px 0 0;font-size:15px;line-height:1.5;font-weight:600;color:var(--muted);word-break:keep-all}
+.ap-items{margin:0 0 10px;padding-left:19px;font-size:15.5px;line-height:1.6;font-weight:600;color:var(--text);word-break:keep-all}
+.ap-items li{margin:2px 0}
+.ap-acct{display:grid;gap:8px;margin:8px 0 10px}
+.ap-acct-row{display:flex;flex-wrap:wrap;gap:3px 10px;padding:10px 12px;border-radius:12px;background:var(--card-2);border:1px solid var(--line)}
+.ap-acct-k{flex:0 0 auto;min-width:72px;font-size:15px;font-weight:800;color:var(--grass);line-height:1.4}
+.ap-acct-v{flex:1 1 150px;min-width:0;font-size:16px;font-weight:600;line-height:1.5;color:var(--text);word-break:keep-all}
+.ap-acct-v b{font-weight:800;color:var(--text)}
+.ap-fees{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:7px}
+.ap-fees li{display:flex;flex-direction:column;gap:1px;padding:9px 11px;border-radius:12px;background:var(--card-2);border:1px solid var(--line)}
+.ap-fees b{font-size:16px;font-weight:800;color:var(--deep);line-height:1.35}
+.ap-fees span{font-size:15px;font-weight:600;color:var(--text);line-height:1.45;word-break:keep-all}
+.ap-fees .ap-fee-note{display:inline-block;margin-top:2px;font-weight:700;color:var(--deep);letter-spacing:.01em;line-height:1.5}
+.ap-dlbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;padding:9px 14px;border-radius:15px;background:var(--card-2);border:2px solid var(--deep);color:var(--deep);text-decoration:none;font-size:18px;font-weight:800;line-height:1.3;text-align:center;word-break:keep-all}
+.ap-dlbtn:active{transform:translateY(1px)}
+.ap-form{display:grid;gap:10px;margin-top:10px}
+.ap-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ap-field > span{font-size:15px;font-weight:800;color:var(--grass);line-height:1.35}
+.ap-field input,.ap-field select{width:100%;min-height:50px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--card-2);color:var(--text);font-family:inherit;font-size:18px;font-weight:600;line-height:1.3}
+.ap-field select{padding-right:28px}
+.ap-field input:focus,.ap-field select:focus{outline:none;border-color:var(--grass);background:var(--card)}
+.ap-field input::placeholder{color:var(--muted);font-weight:500}
+.ap-check{display:flex;align-items:flex-start;gap:9px;font-size:16px;font-weight:700;line-height:1.45;color:var(--text);min-height:44px;padding:4px 0;cursor:pointer;word-break:keep-all}
+.ap-check input{flex:none;width:24px;height:24px;margin-top:2px;accent-color:var(--grass)}
+.ap-fixed{padding:10px 12px;border-radius:12px;background:var(--card-2);border:1px solid var(--line);font-size:15.5px;font-weight:600;line-height:1.5;color:var(--text);word-break:keep-all}
+.ap-fixed b{font-weight:800;color:var(--deep)}
+.ap-actions{display:grid;gap:9px;margin-top:12px}
+.ap-copybtn,.ap-smsbtn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:58px;padding:10px 12px;border-radius:15px;font-family:inherit;font-size:18.5px;font-weight:900;letter-spacing:-.01em;line-height:1.28;text-align:center;text-decoration:none;word-break:keep-all}
+.ap-copybtn{border:2px solid var(--deep);background:var(--card-2);color:var(--deep);cursor:pointer}
+.ap-smsbtn{border:2px solid #f8e3a6;background:linear-gradient(135deg,#ffd166,#f4b942);color:#163020;box-shadow:0 2px 0 rgba(0,0,0,.14),0 10px 18px -12px rgba(0,0,0,.4)}
+.ap-copybtn:active,.ap-smsbtn:active{transform:translateY(1px)}
+.ap-status{margin:9px 0 0;min-height:1.4em;font-size:16px;font-weight:800;line-height:1.45;color:var(--grass);word-break:keep-all}
+.ap-manual{margin-top:10px;padding:10px;border-radius:12px;background:var(--card-2);border:1px solid var(--line-2)}
+.ap-manual p{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--text);line-height:1.45;word-break:keep-all}
+.ap-manual textarea{display:block;width:100%;min-height:230px;padding:8px;border-radius:10px;border:1px solid var(--line-2);background:var(--card);color:var(--text);font-family:inherit;font-size:15px;line-height:1.5}
+.ap-hero-form{margin:0 0 12px}
+.ap-foot-form{background:linear-gradient(180deg,#fff1b8,#f0cd68);border-color:#d9b04a;color:#1b2a1d;font-size:clamp(14.5px,4.3vw,19.5px);white-space:nowrap}
+.ap-foot-form svg{color:#1b2a1d}
+@media (prefers-color-scheme:dark){
+  .ap-desc strong,.ap-desc b{color:var(--gold-2)}
+  .ap-acct-k{color:var(--grass-2)}
+  .ap-fees b{color:var(--gold-2)}
+  .ap-fees .ap-fee-note{color:var(--gold-2)}
+  .ap-fixed b{color:var(--gold-2)}
+  .ap-field > span{color:var(--grass-2)}
+  .ap-copybtn{border-color:var(--gold-2);color:var(--gold-2)}
+  .ap-dlbtn{border-color:var(--gold-2);color:var(--gold-2)}
+  .ap-status{color:var(--grass-2)}
+}
+
+/* ---------- v30: 바탕화면 앱 설치 버튼 · 안내 시트 ---------- */
+.install-btn{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:12px 14px;border-radius:18px;border:2px solid #d9a92f;background:linear-gradient(135deg,#ffe08a,#f4b942);color:#1b2a0e;text-align:left;box-shadow:0 10px 20px -14px rgba(0,0,0,.5)}
+.install-btn[hidden]{display:none}
+.install-btn:active{transform:scale(.985)}
+.install-btn .ib-text{min-width:0;display:flex;flex-direction:column;gap:2px}
+.install-btn .ib-main{font-family:Jua,Pretendard,sans-serif;font-size:20px;font-weight:800;line-height:1.25;letter-spacing:-.2px;word-break:keep-all}
+.install-btn .ib-sub{font-size:14.5px;font-weight:700;line-height:1.35;color:rgba(27,42,14,.82);word-break:keep-all}
+/* ---------- v3: 지인에게 교육안내 전달하기 버튼 (브라우저·설치 앱 모두 항상 표시) ---------- */
+.share-btn{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:13px 14px;border-radius:18px;border:2px solid #d9a92f;background:linear-gradient(135deg,#fffdf6,#f1e4bf);color:#0f3d24;text-align:left;box-shadow:0 10px 20px -14px rgba(0,0,0,.5)}
+.share-btn:active{transform:scale(.985)}
+.share-btn .sb-text{min-width:0;display:flex;flex-direction:column;gap:2px}
+.share-btn .sb-main{font-family:Jua,Pretendard,sans-serif;font-size:20px;font-weight:800;line-height:1.25;letter-spacing:-.2px;word-break:keep-all}
+.share-btn .sb-sub{font-size:14.5px;font-weight:700;line-height:1.35;color:rgba(15,61,36,.82);word-break:keep-all}
+.ig-kakao{margin-top:12px;padding:14px;border-radius:16px;background:#ffe2d3;border:2.5px solid #d9481f;color:#5a1a08}
+.ig-kakao-big{font-family:Jua,Pretendard,sans-serif;font-size:21px;line-height:1.35;word-break:keep-all}
+.ig-kakao-line{margin-top:8px;font-size:18px;font-weight:800;line-height:1.5;word-break:keep-all}
+.ig-chromebtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:66px;margin-top:12px;padding:12px 14px;border-radius:16px;background:#1a73e8;border:2.5px solid #0b57d0;color:#fff;font-family:Jua,Pretendard,sans-serif;font-size:23px;font-weight:800;line-height:1.25;letter-spacing:-.2px;text-align:center;text-decoration:none;word-break:keep-all;box-shadow:0 3px 0 #0b57d0,0 12px 20px -12px rgba(0,0,0,.45)}
+.ig-chromebtn:active{transform:translateY(2px);box-shadow:0 1px 0 #0b57d0}
+.ig-steps{display:grid;gap:8px;margin-top:12px}
+.ig-step{padding:11px 12px;border-radius:14px;background:var(--card-2);border:1.5px solid var(--line)}
+.ig-step.mine{border-color:var(--grass);box-shadow:0 0 0 2px rgba(47,122,60,.22)}
+.ig-step-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px}
+.ig-dev{font-size:16.5px;font-weight:800;color:var(--grass);line-height:1.3}
+.ig-mine-tag{flex:0 0 auto;font-size:13.5px;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--grass);color:#fbfff8;white-space:nowrap}
+.ig-line{font-size:18px;font-weight:700;line-height:1.55;color:var(--text);word-break:keep-all}
+.ig-actions{display:grid;gap:8px;margin-top:12px}
+.ig-copybtn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px 12px;border-radius:15px;border:2px solid var(--deep);background:var(--card-2);color:var(--deep);font-size:18.5px;font-weight:900;word-break:keep-all}
+.ig-closebtn{display:flex;align-items:center;justify-content:center;min-height:58px;padding:8px 12px;border-radius:15px;border:0;background:var(--grass);color:#fbfff8;font-size:20px;font-weight:900}
+.ig-copybtn:active,.ig-closebtn:active{transform:translateY(1px)}
+.sheet-backdrop{position:fixed;inset:0;z-index:70;background:rgba(6,20,12,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet-backdrop.light{background:rgba(6,20,12,.26)}
+.sheet-panel{width:100%;max-width:560px;max-height:88vh;max-height:88dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--card);border-radius:22px 22px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.35);animation:sheetUp .16s ease-out}
+@keyframes sheetUp{from{transform:translateY(14px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-panel.center{border-radius:20px;max-width:400px;margin:0 16px;align-self:center}
+.sheet-backdrop.center{align-items:center}
+.kp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.kp-title{font-family:Jua,Pretendard,sans-serif;font-size:20px;line-height:1.25}
+.kp-sub{font-size:15px;color:var(--muted);margin-top:3px}
+.kp-close{border:1.5px solid var(--line-2);background:var(--card-2);border-radius:10px;padding:7px 12px;font-size:16.5px;font-weight:700;color:var(--text);min-height:46px;min-width:56px;flex:0 0 auto}
+.kp-close:active{background:var(--card-3)}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(8px);bottom:calc(86px + env(safe-area-inset-bottom));z-index:90;background:rgba(12,36,24,.97);color:#f6f1e4;font-size:16.5px;padding:11px 16px;border-radius:16px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;width:max-content;max-width:88vw;max-width:min(88vw,360px);text-align:center;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;box-shadow:0 8px 22px -12px rgba(0,0,0,.6)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- v30: ⛳ 스코어카드 앱 바로 열기 버튼 ---------- */
+.score-app-btn{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;padding:13px 15px;border-radius:18px;text-decoration:none;background:linear-gradient(160deg,#154f30 0%,#0f3d24 55%,#0a2b19 100%);border:2px solid var(--gold);color:#fff;box-shadow:0 2px 0 rgba(15,61,36,.08),0 14px 24px -18px rgba(15,61,36,.75);transition:transform .12s ease}
+.score-app-btn:active{transform:translateY(1px)}
+.score-app-btn .sa-ic{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(232,196,104,.18);border:1px solid rgba(232,196,104,.55);font-size:25px;line-height:1}
+.score-app-btn .sa-tx{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px;text-align:left}
+.score-app-btn .sa-main{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:#fff;word-break:keep-all}
+.score-app-btn .sa-main .gold{color:var(--gold-2)}
+.score-app-btn .sa-sub{font-size:15.5px;font-weight:600;line-height:1.4;color:#cfe3d2;word-break:keep-all}
+.score-app-btn .sa-go{flex:none;font-size:22px;font-weight:800;color:var(--gold-2);line-height:1}
+@media (prefers-reduced-motion:reduce){ .score-app-btn{transition:none} }
+
+/* ---------- v4: 신프로 아이러브 파크골프(스코어카드 앱) QR · 바로가기 · 주소 복사 ---------- */
+.sc-qr{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 12px;padding:12px 10px 10px;border-radius:16px;background:var(--card-2);border:1px solid var(--line)}
+.sc-qr img{display:block;width:min(210px,62vw);height:auto;aspect-ratio:1/1;border-radius:12px;border:1px solid var(--line-2);background:#fff}
+.sc-qr figcaption{font-size:15.5px;font-weight:700;line-height:1.4;color:var(--deep);text-align:center;word-break:keep-all}
+.sc-actions{display:grid;gap:9px}
+.sc-openbtn,.sc-copybtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:58px;padding:10px 12px;border-radius:15px;font-family:inherit;font-size:clamp(15px,4.3vw,19px);font-weight:900;letter-spacing:-.01em;line-height:1.28;text-align:center;text-decoration:none;word-break:keep-all}
+.sc-openbtn{background:linear-gradient(160deg,#154f30 0%,#0f3d24 55%,#0a2b19 100%);border:2px solid var(--gold);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.14),0 10px 18px -12px rgba(15,61,36,.6)}
+.sc-copybtn{border:2px solid var(--deep);background:var(--card-2);color:var(--deep);cursor:pointer}
+.sc-openbtn:active,.sc-copybtn:active{transform:translateY(1px)}
+.sc-url{margin:10px 0 0;text-align:center;font-size:15px;font-weight:600;line-height:1.45;color:var(--muted);overflow-wrap:anywhere;letter-spacing:.01em}
+.sc-status{margin:8px 0 0;font-size:15.5px;font-weight:800;line-height:1.45;color:var(--grass);word-break:keep-all}
+.sc-status:empty{display:none}
+
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="hero-bg" src="assets/cover.jpg" width="1086" height="1448" decoding="async" fetchpriority="high" alt="파크골프 스윙 자세를 취하며 환하게 웃고 있는 신재균 대표강사의 유화풍 인물 그림">
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div class="wrap">
+      <h1><span class="hero-title-top"><img class="hero-title-icon" src="assets/edu-logo-badge.png" alt="" width="44" height="44"><span>신프로 아카데미</span></span><br>파크골프교실 <span class="gold">교육 안내</span></h1>
+      <p class="hero-sub">입문부터 지도자 과정까지, 세대가 함께 배우고 건강과 즐거움을 나누는 파크골프</p>
+    </div>
+  </div>
+</header>
+
+<section class="hero-cta" aria-label="상담 · 교육신청 · 바탕화면 앱 설치">
+  <div class="wrap">
+    <a class="ap-formbtn ap-hero-form" href="https://docs.google.com/forms/d/e/1FAIpQLSdPlrO83iHPpA9y57w5D7sqJks_SSC-gGZc-luyufuZW1WiUg/viewform?usp=sharing&ouid=116648725199591765824" target="_blank" rel="noopener">📝 온라인 교육신청서 작성하기</a>
+    <div class="contact-row">
+      <a class="btn btn-call" href="tel:010-9094-7247">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        <span>전화 상담 <b class="num">010-9094-7247</b></span>
+      </a>
+      <a class="btn btn-sms" href="sms:010-2752-0049">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+        <span>문자 문의 <b class="num">010-2752-0049</b></span>
+      </a>
+    </div>
+    <button class="install-btn" type="button" id="installBtn" aria-label="📲 내 폰 바탕화면에 앱 깔기">
+      <span class="ib-text">
+        <span class="ib-main">📲 내 폰 바탕화면에 앱 깔기</span>
+        <span class="ib-sub">홈 화면에 아이콘을 두면 앱처럼 바로 열려요</span>
+      </span>
+    </button>
+    <button class="share-btn" type="button" id="shareEduBtn" aria-label="📤 지인에게 교육안내 전달하기">
+      <span class="sb-text">
+        <span class="sb-main">📤 지인에게 교육안내 전달하기</span>
+        <span class="sb-sub">카톡·문자로 교육안내 주소를 바로 보낼 수 있어요</span>
+      </span>
+    </button>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+
+    <!-- ===================== 27년 교육일정표 ===================== -->
+    <section id="schedule" class="section" aria-labelledby="schedule-title">
+      <div class="sec-head">
+        <span class="sec-kicker">27년 교육 일정표</span>
+        <h2 id="schedule-title">27년 신프로 아카데미 교육일정표</h2>
+      </div>
+
+      <button type="button" class="sched-img-btn" id="openZoom" data-zoom data-src="assets/2027-schedule.jpg" data-title="27년 신프로 아카데미 교육일정표" data-alt="27년 신프로 아카데미 교육일정표 크게 보기" data-w="1109" data-h="1418" aria-haspopup="dialog" aria-controls="zoomModal" aria-label="27년 신프로 아카데미 교육일정표 이미지 크게 보기">
+        <img src="assets/2027-schedule.jpg" width="1109" height="1418" decoding="async"
+          alt="27년 신프로 아카데미 교육일정표. 총 8회 수업(실습과 신프로 동반 라운딩 포함), 수업은 화요일 오후 2시~4시, 교육장소는 안산시 단원구 원포공원1로 35 제일프라자 401호 휘닉스스크린 파크골프. 1강 개강식부터 8강 시상 및 졸업식까지의 8회 일정과 준비물, 안내사항, 수업료 안내가 담긴 포스터입니다.">
+        <span class="zoom-bar">🔍 탭하면 크게 보기</span>
+      </button>
+
+      <ul class="keyfacts">
+        <li>
+          <span class="kf-ico" aria-hidden="true">📅</span>
+          <span class="kf-body">
+            <span class="kf-label">수업 횟수</span>
+            <strong class="kf-value">총 8회 수업</strong>
+            <span class="kf-sub">실습과 신프로 동반 라운딩 포함</span>
+          </span>
+        </li>
+        <li>
+          <span class="kf-ico" aria-hidden="true">🕑</span>
+          <span class="kf-body">
+            <span class="kf-label">수업 시간</span>
+            <strong class="kf-value hl">화요일 오후 2시 ~ 4시</strong>
+          </span>
+        </li>
+        <li>
+          <span class="kf-ico" aria-hidden="true">📍</span>
+          <span class="kf-body">
+            <span class="kf-label">교육 장소</span>
+            <strong class="kf-value kf-addr">안산시 단원구 원포공원1로 35,<br>제일프라자 401호 <span class="nw">휘닉스스크린 파크골프</span></strong>
+          </span>
+        </li>
+      </ul>
+
+      <p class="notice">※ 수업 및 실습과 라운딩시간은 날씨와 현장여건에 따라 변경될 수 있음을 알려 드립니다.</p>
+
+      <h3 class="sub-title" style="margin-top:20px">8회 수업 일정</h3>
+      <div class="card card-flush">
+        <div class="table-wrap">
+          <table class="sess" aria-label="27년 신프로 아카데미 교육일정표 8회 수업 내용">
+            <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">27년 신프로 아카데미 교육일정표 8회 수업 내용</caption>
+            <colgroup><col class="c-no"><col></colgroup>
+            <thead>
+              <tr><th scope="col">회차</th><th scope="col">교육 내용 (화요일)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="no">1강<small>(1주차)</small></td><td>개강식, 회원소개, 기초이론과 안전수칙, 기본 에티켓, 그립잡기, 준비자세</td></tr>
+              <tr><td class="no">2강<small>(2주차)</small></td><td>기본자세와 거리별 연습</td></tr>
+              <tr><td class="no">3강<small>(3주차)</small></td><td>거리별 반복연습, 자세교정</td></tr>
+              <tr><td class="no">4강<small>(4주차)</small></td><td>스크린 실전연습</td></tr>
+              <tr><td class="no">5강<small>(5주차)</small></td><td>스크린 모의고사</td></tr>
+              <tr><td class="no">6강<small>(6주차)</small></td><td>졸업기념 파크골프대회 실전훈련 <span class="field-tag">(필드)</span></td></tr>
+              <tr><td class="no">7강<small>(7주차)</small></td><td>졸업기념 파크골프대회 (18홀 기준) <span class="field-tag">(필드)</span></td></tr>
+              <tr><td class="no">8강<small>(8주차)</small></td><td>졸업기념 파크골프대회 피드백, 시상 및 졸업식</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3 class="sub-title">준비물</h3>
+        <ul class="chips">
+          <li>편한 복장</li>
+          <li>운동화</li>
+          <li>장갑</li>
+          <li>개인 클럽(파크골프채)</li>
+          <li>개인 음료</li>
+        </ul>
+        <p class="body-text muted">파크클럽(채) 없으신 분들은 성급하게 구매하지 마시고, 시타용 클럽(채)로 먼저 연습하시고 구매하시는 방법이 있습니다.</p>
+      </div>
+
+      <div class="card">
+        <h3 class="sub-title">안내사항</h3>
+        <ul class="bullets">
+          <li><strong>주차:</strong> 제일프라자 건물 지하주차장 이용 가능<br>(만차 시 주변 유료주차장 이용 가능)</li>
+          <li>6강·7강은 필드에서 진행하며, 구장명·집결 장소·시간은 별도 안내합니다.</li>
+          <li>스크린·필드 이용료는 개별 부담입니다.</li>
+          <li>날씨와 현장 사정에 따라 교육 내용이 변경될 수 있습니다.</li>
+        </ul>
+      </div>
+
+      <div class="fee-card" style="margin-top:12px">
+        <h3 class="sub-title">수업료 안내</h3>
+        <p class="fee-line">수업료: <strong>입문과정 1달 4회 수업 10만 원, 2달 8회 수업(필드 2회 포함)이 정규과정입니다.</strong></p>
+        <p class="fee-line fee-acct">입금 계좌: <strong>카카오뱅크 <span class="acct-num">3333-38-4110034</span> <span class="acct-holder">(예금주: 신재균)</span></strong></p>
+        <p><strong>수업료 외</strong> 스크린파크연습장 사용료와 실외 파크골프장 입장료, 식대, 장비, 음료, 주차, 교통 등의 비용은 별도이며, 특히 실외 수업의 경우 현장도착은 본인이 교통편을 확보하여 실외 교육장에 도착하셔야 합니다.</p>
+      </div>
+
+      <a class="call-strip" href="tel:010-9094-7247">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        <span>교육문의: 신프로 아카데미</span> <span class="num">010-9094-7247</span>
+      </a>
+    </section>
+
+    <!-- ===================== 파크골프교실 교육 안내 (블로그 전문) ===================== -->
+    <section id="guide" class="section" aria-labelledby="guide-title">
+      <div class="sec-head">
+        <span class="sec-kicker">교육과정 안내</span>
+        <h2 id="guide-title">신프로 아카데미 파크골프교실 교육 안내</h2>
+      </div>
+
+      <div class="card profile-card">
+        <span class="profile-kicker">책임강사</span>
+        <p class="profile-name">신재균</p>
+        <ul class="bullets">
+          <li><strong>(사)안산시파크골프협회 교육위원장</strong></li>
+          <li><strong>호수동 / 본오1동 행정복지센터 파크골프 강사</strong></li>
+          <li>2026 부천시파크골프협회장배 남자 일반부 1위</li>
+          <li>안산시평생학습관 파크골프 · AI &amp; 스마트폰 강사</li>
+          <li>저서 『당신은 내일을 바꾸는 은빛의 디지털 강사』 저자</li>
+        </ul>
+      </div>
+
+      <!-- 입문과정 -->
+      <article class="card" style="margin-top:12px">
+        <div class="course-head">
+          <span class="course-no" aria-hidden="true">1</span>
+          <h3>입문과정</h3>
+        </div>
+        <dl class="spec">
+          <div><dt>대상</dt><dd>신중년, 시니어, 청소년 등 초보자 누구나</dd></div>
+          <div><dt>내용</dt><dd>기본이론, 스크린 실습, 신프로 동반 필드 라운딩을 포함한 8회차 체계적 교육</dd></div>
+          <div><dt>기간</dt><dd><span class="em">2개월, 총 8회 수업 (신프로 동반 필드 라운딩 2회 포함)</span></dd></div>
+          <div><dt>수강료</dt><dd><span class="price-inline">1달 4회 수업 10만 원</span>이며, <span class="em">2달 8회 수업(필드 2회 포함)이 정규과정</span>입니다.<span class="acct-line">입금 계좌: <b>카카오뱅크 <span class="acct-num">3333-38-4110034</span></b> <span class="acct-holder">(예금주: 신재균)</span></span></dd></div>
+          <div><dt>모집·개강</dt><dd>매월 홀수달(1, 3, 5, 7, 9, 11월) 첫 주 화요일 개강</dd></div>
+        </dl>
+        <h4 class="mini-title">8회차 수업계획서</h4>
+        <ul class="sched-list">
+          <li><span class="wk">1강 (1주차)</span><span class="when">개강식, 회원소개, 기초이론과 안전수칙, 기본 에티켓, 그립잡기, 준비자세</span></li>
+          <li><span class="wk">2강 (2주차)</span><span class="when">기본자세와 거리별 연습</span></li>
+          <li><span class="wk">3강 (3주차)</span><span class="when">거리별 반복연습, 자세교정</span></li>
+          <li><span class="wk">4강 (4주차)</span><span class="when">스크린 실전연습</span></li>
+          <li><span class="wk">5강 (5주차)</span><span class="when">스크린 모의고사</span></li>
+          <li><span class="wk">6강 (6주차)</span><span class="when">졸업기념 파크골프대회 실전훈련 <span class="field-tag">(필드)</span></span></li>
+          <li><span class="wk">7강 (7주차)</span><span class="when">졸업기념 파크골프대회 (18홀 기준) <span class="field-tag">(필드)</span></span></li>
+          <li><span class="wk">8강 (8주차)</span><span class="when">졸업기념 파크골프대회 피드백, 시상 및 졸업식</span></li>
+        </ul>
+        <button type="button" class="sched-img-btn poster-btn" data-zoom data-src="assets/intro-poster.jpg" data-title="파크골프 입문반 회원모집 안내" data-alt="신프로 아카데미 파크골프 입문반 회원모집 안내 포스터 크게 보기" data-w="864" data-h="1152" aria-haspopup="dialog" aria-controls="zoomModal" aria-label="파크골프 입문반 회원모집 안내 포스터 크게 보기">
+          <img src="assets/intro-poster.jpg" width="864" height="1152" loading="lazy" decoding="async" alt="신프로 아카데미 파크골프 입문반 회원모집 안내 포스터. 2개월 8회차 완성, 과정명 파크골프 입문반(기본과정), 수업구성 2개월 8회(필드 2회 포함), 교육비 100,000원, 안내사항 스크린장·구장 입장료·식대·간식 별도(실습장 개별 도착), 신청·문의 신프로 아카데미 010-9094-7247 / 010-2752-0049, 책임강사 파크골프 지도자 신재균.">
+          <span class="zoom-bar">🔍 탭하면 크게 보기</span>
+        </button>
+      </article>
+
+      <!-- 지도자과정 -->
+      <article class="card" style="margin-top:12px">
+        <div class="course-head">
+          <span class="course-no" aria-hidden="true">2</span>
+          <h3>지도자과정</h3>
+        </div>
+        <p class="course-sub">파크골프지도자 1급 · 파크골프강사 1급</p>
+        <dl class="spec">
+          <div><dt>대상</dt><dd>지도자 역량을 갖추고 제2의 인생을 준비하는 분</dd></div>
+          <div><dt>내용</dt><dd>기본이론·스크린 실습·필드 라운딩 8회차 정규과정을 바탕으로 파크골프지도자 1급 및 파크골프강사 1급 자격 취득을 대비하는 과정</dd></div>
+          <div><dt>기간</dt><dd><span class="em">2개월, 총 8회 수업</span></dd></div>
+          <div><dt>수강료</dt><dd><span class="price-inline">50만 원</span> <span class="em">(자격증 2종 발급비 포함)</span><span class="acct-line">입금 계좌: <b>카카오뱅크 <span class="acct-num">3333-38-4110034</span></b> <span class="acct-holder">(예금주: 신재균)</span></span></dd></div>
+          <div><dt>모집·개강</dt><dd>매월 홀수달(1, 3, 5, 7, 9, 11월) 첫 주 화요일 개강</dd></div>
+          <div><dt>자격증 발급 기준</dt><dd>출석률 90% 이상, 18홀 라운딩 66타 이하</dd></div>
+        </dl>
+        <h4 class="mini-title">8회차 수업계획서</h4>
+        <ul class="sched-list">
+          <li><span class="wk">1강 (1주차)</span><span class="when">개강식, 회원소개, 기초이론과 안전수칙, 기본 에티켓, 그립잡기, 준비자세</span></li>
+          <li><span class="wk">2강 (2주차)</span><span class="when">기본자세와 거리별 연습</span></li>
+          <li><span class="wk">3강 (3주차)</span><span class="when">거리별 반복연습, 자세교정</span></li>
+          <li><span class="wk">4강 (4주차)</span><span class="when">스크린 실전연습</span></li>
+          <li><span class="wk">5강 (5주차)</span><span class="when">스크린 모의고사</span></li>
+          <li><span class="wk">6강 (6주차)</span><span class="when">졸업기념 파크골프대회 실전훈련 <span class="field-tag">(필드)</span></span></li>
+          <li><span class="wk">7강 (7주차)</span><span class="when">졸업기념 파크골프대회 (18홀 기준) <span class="field-tag">(필드)</span></span></li>
+          <li><span class="wk">8강 (8주차)</span><span class="when">졸업기념 파크골프대회 피드백, 시상 및 졸업식</span></li>
+        </ul>
+
+        <div class="cert-box">
+          <h4 class="mini-title">민간자격증 등록 정보</h4>
+          <dl class="spec">
+            <div><dt>자격명</dt><dd>파크골프지도자 1급, 파크골프강사 1급</dd></div>
+            <div><dt>주무부처 / 발급기관</dt><dd>문화체육관광부 / 한국자격인증교육원</dd></div>
+          </dl>
+          <p class="fine">※ 본 자격은 자격기본법에 따라 등록된 민간자격입니다.<br>※ 스크린 실습비, 파크골프장 입장료, 식대, 교통비, 보험료 등은 별도 부담입니다.</p>
+        </div>
+      </article>
+
+      <!-- 심판과정 -->
+      <article class="card" style="margin-top:12px">
+        <div class="course-head">
+          <span class="course-no" aria-hidden="true">3</span>
+          <h3>심판과정</h3>
+        </div>
+        <p class="course-sub">심판반 · 심판 2급 자격증 발급비 포함</p>
+        <dl class="spec">
+          <div><dt>과정명</dt><dd>심판반 <span class="em">(심판 2급 자격증 발급비 포함)</span></dd></div>
+          <div><dt>신청 대상</dt><dd>기본과정(입문반 2개월) 수료 후 선택 신청</dd></div>
+          <div><dt>교육비</dt><dd><span class="price-inline">350,000원</span><span class="spec-note">(심판 2급 자격증 발급비 포함)</span><span class="acct-line">입금 계좌: <b>카카오뱅크 <span class="acct-num">3333-38-4110034</span></b> <span class="acct-holder">(예금주: 신재균)</span></span></dd></div>
+          <div><dt>안내사항</dt><dd>스크린장·구장 입장료·식대·간식 별도 (실습장 개별 도착)</dd></div>
+          <div><dt>신청·문의</dt><dd>신프로 아카데미 <a href="tel:010-9094-7247">010-9094-7247</a> / <a href="sms:010-2752-0049">010-2752-0049</a></dd></div>
+        </dl>
+        <button type="button" class="sched-img-btn poster-btn" data-zoom data-src="assets/referee-poster.jpg" data-title="심판반 회원모집 안내" data-alt="신프로 아카데미 심판반 회원모집 안내 포스터 크게 보기" data-w="864" data-h="1152" aria-haspopup="dialog" aria-controls="zoomModal" aria-label="심판반 회원모집 안내 포스터 크게 보기">
+          <img src="assets/referee-poster.jpg" width="864" height="1152" loading="lazy" decoding="async" alt="신프로 아카데미 심판반 회원모집 안내 포스터. 심판 2급 자격증 발급비 포함. 과정명 심판반, 신청대상 기본과정(입문반 2개월) 수료 후 선택 신청, 교육비 350,000원(심판 2급 자격증 발급비 포함), 안내사항 스크린장·구장 입장료·식대·간식 별도(실습장 개별 도착), 신청·문의 신프로 아카데미 010-9094-7247 / 010-2752-0049, 책임강사 파크골프 지도자 신재균.">
+          <span class="zoom-bar">🔍 탭하면 크게 보기</span>
+        </button>
+      </article>
+
+      <!-- 동아리 -->
+      <div class="card" style="margin-top:12px">
+        <h3 class="sub-title">동아리 안내</h3>
+        <p class="body-text">안산시평생학습관 수료생 중심 동아리 <strong>'스.파.클(스마일파크골프클럽)'</strong> 회원들과 함께 지속적으로 운동하고 봉사합니다.</p>
+      </div>
+
+      <a class="score-app-btn" href="https://kgshin001-glitc.github.io/shinpro-parkgolf-scorecard/" aria-label="⛳ 스코어카드 앱 바로 열기">
+        <span class="sa-ic" aria-hidden="true">⛳</span>
+        <span class="sa-tx">
+          <span class="sa-main">스코어카드 앱 <span class="gold">바로 열기</span></span>
+          <span class="sa-sub">파크골프 점수 기록 · 순위 · 특별상 자동 계산 · 광고 없이 무료</span>
+        </span>
+        <span class="sa-go" aria-hidden="true">→</span>
+      </a>
+    </section>
+
+
+    <!-- ===================== 교육신청 ===================== -->
+    <section id="apply" class="section" aria-labelledby="apply-title">
+      <div class="sec-head">
+        <span class="sec-kicker">교육신청</span>
+        <h2 id="apply-title">신프로 아카데미 파크골프교실 교육신청</h2>
+      </div>
+
+      <div class="card ap-card">
+        <h3 class="ap-title">📝 온라인 교육신청서 (구글 폼)</h3>
+    <p class="ap-desc">아래 버튼을 누르면 새 창에서 구글 교육신청서가 열립니다. 온라인으로 간편하게 작성해 제출해 주세요.</p>
+    <ul class="ap-items">
+      <li>개인정보 수집·이용 동의</li>
+      <li>성명 / 연락처, 거주지역 / 연령대</li>
+      <li>파크골프 경험, 개인장비 보유현황</li>
+      <li>교육 신청 과정 (입문반 · 지도자 자격증반 · 심판반 · 선수/실력향상반)</li>
+      <li>교육 요일: 매월 화요일 오후 2시</li>
+    </ul>
+    <a class="ap-formbtn" href="https://docs.google.com/forms/d/e/1FAIpQLSdPlrO83iHPpA9y57w5D7sqJks_SSC-gGZc-luyufuZW1WiUg/viewform?usp=sharing&ouid=116648725199591765824" target="_blank" rel="noopener">📝 온라인 교육신청서 작성하기</a>
+      </div>
+
+      <div class="card ap-card">
+        <h3 class="ap-title">💰 수강료 · 신청금 · 입금 안내</h3>
+    <div class="ap-acct">
+      <div class="ap-acct-row"><span class="ap-acct-k">입금 계좌</span><span class="ap-acct-v"><b>카카오뱅크 3333-38-4110034</b><br>예금주: 신재균</span></div>
+      <div class="ap-acct-row"><span class="ap-acct-k">입금자명</span><span class="ap-acct-v">교육생 성명과 동일하게 입금</span></div>
+      <div class="ap-acct-row"><span class="ap-acct-k">등록 기준</span><span class="ap-acct-v">교육신청서 제출과 신청금 입금이 확인되면 명단에 등록됩니다.</span></div>
+    </div>
+    <ul class="ap-fees">
+      <li><b>입문반</b><span>2개월 8회, 필드 2회 포함 · 월 100,000원 · 신청금 10,000원</span></li>
+      <li><b>지도자 자격증반</b><span>파크골프지도자 1급 · 파크골프강사 1급 · 500,000원 · 신청금 100,000원<br><span class="ap-fee-note">(자격증 2종 발급비 포함)</span></span></li>
+      <li><b>심판반</b><span>심판 2급 자격증 발급비 포함 · 350,000원 · 신청금 50,000원</span></li>
+      <li><b>선수/실력향상반</b><span>250,000원 · 신청금 25,000원 (구글 폼 선택지)</span></li>
+    </ul>
+    <p class="ap-small">※ 스크린사용료와 현장라운딩비용(스크린장 이용료, 파크골프장 입장료, 식대, 간식 등)은 별도이며, 실습장 개별 도착 기준입니다. 선수·지도자·심판반은 기본과정(입문반 2개월) 수료 후 선택 신청할 수 있습니다.</p>
+      </div>
+
+      <div class="card ap-card">
+        <h3 class="ap-title">📥 신청서 양식 다운로드</h3>
+    <p class="ap-desc">온라인 작성이 어려우신 분은 아래 양식을 내려받아 적어 카카오톡이나 문자로 보내 주세요. 스마트폰에서 내려받은 파일을 열어 복사한 뒤 카톡·문자에 붙여넣으시면 됩니다.</p>
+    <a class="ap-dlbtn" href="assets/신프로아카데미_교육신청서_양식.txt" download="신프로아카데미_교육신청서_양식.txt">📥 신청서 양식 다운로드</a>
+    <p class="ap-small">※ 스마트폰에서 바로 열 수 있는 TXT 양식입니다. 카카오톡: 010-9094-7247 / 문자: 010-2752-0049</p>
+      </div>
+
+      <div class="card ap-card">
+        <h3 class="ap-title">✍️ 간편 신청서 작성 · 카톡/문자 보내기</h3>
+    <p class="ap-desc">아래 칸에 적으면 신청서가 자동으로 만들어집니다. <b>📋 복사</b>를 눌러 카카오톡에 붙여넣거나 <b>💬 문자 보내기</b>로 바로 문자를 보내세요. 아무것도 적지 않고 기본 양식만 복사·전송해도 됩니다.</p>
+    <div class="ap-form">
+      <label class="ap-field"><span>성명</span><input id="apName" type="text" autocomplete="name" placeholder="홍길동"></label>
+      <label class="ap-field"><span>연락처</span><input id="apPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-1234-5678"></label>
+      <label class="ap-field"><span>거주지역</span><input id="apArea" type="text" placeholder="00시 00동"></label>
+      <label class="ap-field"><span>연령대</span><select id="apAge"><option value="">선택</option><option>50대</option><option>60대</option><option>70대</option><option>80대</option><option>기타</option></select></label>
+      <label class="ap-field"><span>파크골프 경험</span><select id="apExp"><option value="">선택</option><option>처음시작</option><option>6개월 미만</option><option>6개월~1년 미만</option><option>1년 이상</option></select></label>
+      <label class="ap-field"><span>개인장비 보유현황</span><select id="apGear"><option value="">선택</option><option>없음</option><option>있음</option></select></label>
+      <label class="ap-field ap-wide"><span>희망 과정</span><select id="apCourse">
+        <option value="">선택</option>
+        <option value="입문반 (2개월 8회, 필드 2회 포함 / 월 100,000원, 신청금 10,000원)">입문반 · 2개월 8회(필드 2회 포함) / 월 100,000원 (신청금 10,000원)</option>
+        <option value="지도자 자격증반 (파크골프지도자 1급 · 파크골프강사 1급 / 500,000원, 신청금 100,000원)">지도자 자격증반 · 파크골프지도자 1급 · 파크골프강사 1급 / 500,000원 (신청금 100,000원)</option>
+        <option value="심판반 (심판 2급 자격증 발급비 포함 / 350,000원, 신청금 50,000원)">심판반 · 심판 2급 자격증 발급비 포함 / 350,000원 (신청금 50,000원)</option>
+        <option value="선수/실력향상반 (250,000원, 신청금 25,000원)">선수/실력향상반 · 250,000원 (신청금 25,000원)</option>
+      </select></label>
+      <label class="ap-check ap-wide"><input id="apConsent" type="checkbox"> <span>개인정보 수집·이용에 동의합니다.</span></label>
+      <div class="ap-fixed ap-wide">교육 요일: <b>매월 화요일 오후 2시</b> · 교육 장소: 안산시 단원구 원포공원1로 35 제일프라자 401호 휘닉스스크린 파크골프</div>
+    </div>
+    <div class="ap-actions">
+      <button type="button" class="ap-copybtn" id="apCopyBtn">📋 카톡 전송용 신청서 복사</button>
+      <a class="ap-smsbtn" id="apSmsLink" href="sms:01027520049?body=%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%0A%EC%8B%A0%ED%94%84%EB%A1%9C%20%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8%20%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84%20%EA%B5%90%EC%9C%A1%EC%8B%A0%EC%B2%AD%EC%84%9C%0A%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%E2%95%90%0A1.%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%20%EC%88%98%EC%A7%91%C2%B7%EC%9D%B4%EC%9A%A9%20%EB%8F%99%EC%9D%98%3A%20%E2%96%A1%20%EB%8F%99%EC%9D%98%ED%95%A8%0A2.%20%EC%84%B1%EB%AA%85%3A%20%0A%20%20%20%EC%97%B0%EB%9D%BD%EC%B2%98%3A%20%0A3.%20%EA%B1%B0%EC%A3%BC%EC%A7%80%EC%97%AD%3A%20%0A4.%20%EC%97%B0%EB%A0%B9%EB%8C%80%3A%20%0A5.%20%ED%8C%8C%ED%81%AC%EA%B3%A8%ED%94%84%20%EA%B2%BD%ED%97%98%3A%20%0A6.%20%EA%B0%9C%EC%9D%B8%EC%9E%A5%EB%B9%84%20%EB%B3%B4%EC%9C%A0%ED%98%84%ED%99%A9%3A%20%0A7.%20%ED%9D%AC%EB%A7%9D%20%EA%B3%BC%EC%A0%95%3A%20%0A8.%20%EA%B5%90%EC%9C%A1%20%EC%9A%94%EC%9D%BC%3A%20%EB%A7%A4%EC%9B%94%20%ED%99%94%EC%9A%94%EC%9D%BC%20%EC%98%A4%ED%9B%84%202%EC%8B%9C%0A%0A%5B%EC%9E%85%EA%B8%88%20%EC%95%88%EB%82%B4%5D%0A-%20%EA%B3%84%EC%A2%8C%EB%B2%88%ED%98%B8%3A%20%EC%B9%B4%EC%B9%B4%EC%98%A4%EB%B1%85%ED%81%AC%203333-38-4110034%20%28%EC%98%88%EA%B8%88%EC%A3%BC%3A%20%EC%8B%A0%EC%9E%AC%EA%B7%A0%29%0A-%20%EC%9E%85%EA%B8%88%EC%9E%90%EB%AA%85%EC%9D%80%20%EA%B5%90%EC%9C%A1%EC%83%9D%20%EC%84%B1%EB%AA%85%EA%B3%BC%20%EB%8F%99%EC%9D%BC%ED%95%98%EA%B2%8C%20%EC%9E%85%EA%B8%88%ED%95%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.%0A-%20%EA%B5%90%EC%9C%A1%EC%8B%A0%EC%B2%AD%EC%84%9C%20%EC%A0%9C%EC%B6%9C%EA%B3%BC%20%EC%8B%A0%EC%B2%AD%EA%B8%88%20%EC%9E%85%EA%B8%88%EC%9D%B4%20%ED%99%95%EC%9D%B8%EB%90%98%EB%A9%B4%20%EB%AA%85%EB%8B%A8%EC%97%90%20%EB%93%B1%EB%A1%9D%EB%90%A9%EB%8B%88%EB%8B%A4.%0A-%20%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%82%AC%EC%9A%A9%EB%A3%8C%EC%99%80%20%ED%98%84%EC%9E%A5%EB%9D%BC%EC%9A%B4%EB%94%A9%EB%B9%84%EC%9A%A9%EC%9D%80%20%EC%B6%94%EA%B0%80%20%EB%B0%9C%EC%83%9D%ED%95%A9%EB%8B%88%EB%8B%A4.">💬 작성한 신청서 문자 보내기</a>
+    </div>
+    <p class="ap-status" id="apStatus" role="status" aria-live="polite"></p>
+    <p class="ap-small">※ 문자는 010-2752-0049(신프로 아카데미 교육문의)로 열립니다. 문자 앱이 열리면 그대로 보내 주세요.</p>
+    <div class="ap-manual" id="apManual" hidden>
+      <p>복사가 안 될 때는 아래 글을 길게 눌러 전체 선택한 뒤 복사해 주세요.</p>
+      <textarea id="apManualText" readonly aria-label="신청서 글이 담긴 칸"></textarea>
+    </div>
+      </div>
+    </section>
+
+    <!-- ===================== 스코어카드 앱 (신프로 아이러브 파크골프) ===================== -->
+    <section id="scorecard" class="section" aria-labelledby="scorecard-title">
+      <div class="sec-head">
+        <span class="sec-kicker">스코어카드 앱</span>
+        <h2 id="scorecard-title">신프로 아이러브 파크골프</h2>
+      </div>
+      <div class="card">
+        <h3 class="ap-title">⛳ 파크골프 스코어카드 앱</h3>
+        <p class="ap-desc">점수 기록과 순위·특별상 자동 계산, 구장 정보와 날씨까지 담은 <b>신프로 아이러브 파크골프</b> 앱입니다. 광고 없이 무료로 씁니다.</p>
+        <figure class="sc-qr">
+          <img src="assets/scorecard-app-qr.png" width="848" height="848" loading="lazy" decoding="async" alt="신프로 아이러브 파크골프 스코어카드 앱 주소 QR 코드">
+          <figcaption>휴대폰 카메라로 QR을 비추면 앱이 바로 열려요</figcaption>
+        </figure>
+        <div class="sc-actions">
+          <a class="sc-openbtn" href="https://kgshin001-glitc.github.io/shinpro-parkgolf-scorecard/" target="_blank" rel="noopener">⛳ 스코어카드 앱 바로 열기</a>
+          <button type="button" class="sc-copybtn" id="scoreAppCopyBtn">🔗 앱 주소 복사</button>
+        </div>
+        <p class="sc-url">kgshin001-glitc.github.io/shinpro-parkgolf-scorecard/</p>
+        <p class="sc-status" id="scoreAppStatus" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="links">
+      <a class="foot-link" href="https://m.blog.naver.com/jgshin7247/224408107021" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+        네이버 블로그 원문 보기
+      </a>
+      <a class="foot-link alt" href="https://kgshin001-glitc.github.io/shinpro-parkgolf-scorecard/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4"/><path d="M4 4h13l-2 5 2 5H4"/><circle cx="17" cy="19" r="2"/></svg>
+        신프로 스코어카드 앱 열기
+      </a>
+      <a class="foot-link ap-foot-form" href="https://docs.google.com/forms/d/e/1FAIpQLSdPlrO83iHPpA9y57w5D7sqJks_SSC-gGZc-luyufuZW1WiUg/viewform?usp=sharing&ouid=116648725199591765824" target="_blank" rel="noopener">📝 온라인 교육신청서 작성하기</a>
+    </div>
+    <p class="copy">신프로 아카데미 · 파크골프교실 교육 안내</p>
+  </div>
+</footer>
+
+<nav class="quickbar" aria-label="빠른 연락">
+  <div class="quickbar-in">
+    <a class="qb-btn qb-call" href="tel:010-9094-7247">
+      <span class="qb-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>전화 상담</span>
+      <span class="qb-num">010-9094-7247</span>
+    </a>
+    <a class="qb-btn qb-sms" href="sms:010-2752-0049">
+      <span class="qb-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>문자 문의</span>
+      <span class="qb-num">010-2752-0049</span>
+    </a>
+  </div>
+</nav>
+
+<div class="modal" id="zoomModal" role="dialog" aria-modal="true" aria-labelledby="zoomTitle" hidden>
+  <div class="modal-top">
+    <strong id="zoomTitle">27년 신프로 아카데미 교육일정표</strong>
+    <div class="modal-tools">
+      <button type="button" class="mbtn" id="zoomToggle" aria-pressed="false">🔍 확대</button>
+      <button type="button" class="mbtn mbtn-close" id="modalClose">✕ 닫기</button>
+    </div>
+  </div>
+  <div class="modal-body" id="modalBody" tabindex="0">
+    <img id="modalImg" src="assets/2027-schedule.jpg" width="1109" height="1418" alt="27년 신프로 아카데미 교육일정표 크게 보기">
+  </div>
+  <div class="modal-foot">
+    <a id="modalOrig" href="assets/2027-schedule.jpg" target="_blank" rel="noopener">이미지 원본 새 창으로 열기</a>
+  </div>
+</div>
+
+<div id="sheetRoot"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>function p_0_0x582b(_0x1f5a90,_0x1c64d0){_0x1f5a90=_0x1f5a90-0xec;var _0x1da767=p_0_0x1da7();var _0x582baf=_0x1da767[_0x1f5a90];if(p_0_0x582b['UbSEyC']===undefined){var _0x4168ea=function(_0x20e954){var _0x1788bb='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';var _0xe0e965='',_0x1dd187='';for(var _0x1d94a4=0x0,_0x4b6df5,_0x39dcc4,_0x26ccaa=0x0;_0x39dcc4=_0x20e954['charAt'](_0x26ccaa++);~_0x39dcc4&&(_0x4b6df5=_0x1d94a4%0x4?_0x4b6df5*0x40+_0x39dcc4:_0x39dcc4,_0x1d94a4++%0x4)?_0xe0e965+=String['fromCharCode'](0xff&_0x4b6df5>>(-0x2*_0x1d94a4&0x6)):0x0){_0x39dcc4=_0x1788bb['indexOf'](_0x39dcc4);}for(var _0x118e4a=0x0,_0x492e72=_0xe0e965['length'];_0x118e4a<_0x492e72;_0x118e4a++){_0x1dd187+='%'+('00'+_0xe0e965['charCodeAt'](_0x118e4a)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x1dd187);};p_0_0x582b['qUKDTg']=_0x4168ea,p_0_0x582b['flsVqa']={},p_0_0x582b['UbSEyC']=!![];}var _0x1fe219=_0x1da767[0x0],_0x1914b0=_0x1f5a90+_0x1fe219,_0x5e6096=p_0_0x582b['flsVqa'][_0x1914b0];return!_0x5e6096?(_0x582baf=p_0_0x582b['qUKDTg'](_0x582baf),p_0_0x582b['flsVqa'][_0x1914b0]=_0x582baf):_0x582baf=_0x5e6096,_0x582baf;}(function(_0x130835,_0xa682e6){var _0x36b770=p_0_0x582b,_0x3a2fea=_0x130835();while(!![]){try{var _0x48431a=-parseInt(_0x36b770(0x145))/0x1*(-parseInt(_0x36b770(0x154))/0x2)+parseInt(_0x36b770(0x10c))/0x3+parseInt(_0x36b770(0x14d))/0x4*(-parseInt(_0x36b770(0x129))/0x5)+parseInt(_0x36b770(0x150))/0x6+parseInt(_0x36b770(0x14c))/0x7*(-parseInt(_0x36b770(0x123))/0x8)+-parseInt(_0x36b770(0x130))/0x9*(parseInt(_0x36b770(0xed))/0xa)+parseInt(_0x36b770(0x116))/0xb*(parseInt(_0x36b770(0x156))/0xc);if(_0x48431a===_0xa682e6)break;else _0x3a2fea['push'](_0x3a2fea['shift']());}catch(_0x17e9c5){_0x3a2fea['push'](_0x3a2fea['shift']());}}}(p_0_0x1da7,0x40d84),(function(){'use strict';var _0x37f6b8=p_0_0x582b;var _0xe0e965=[_0x37f6b8(0x121)+'t',_0x37f6b8(0x105)+'1',_0x37f6b8(0x12b),_0x37f6b8(0x117)];function _0x1dd187(){var _0x1e427b=p_0_0x582b;try{var _0x1d94a4=window[_0x1e427b(0x12e)],_0x4b6df5=String(_0x1d94a4&&_0x1d94a4[_0x1e427b(0x14b)]||'')[_0x1e427b(0x134)+_0x1e427b(0xef)]();if(!_0x4b6df5)return![];if(_0x4b6df5==='kgshin00'+_0x1e427b(0x10d)+_0x1e427b(0xf4)+'o')return String(_0x1d94a4&&_0x1d94a4['pathname']||'')[_0x1e427b(0x10f)](_0x1e427b(0x13c)+'-parkgol'+_0x1e427b(0x132)+'a/')===0x0;return _0xe0e965['indexOf'](_0x4b6df5)>=0x0;}catch(_0x39dcc4){return![];}}if(!_0x1dd187()){try{document['title']=_0x37f6b8(0x14a)+_0x37f6b8(0x14f)+'안내',document[_0x37f6b8(0x12a)][_0x37f6b8(0x11e)+'L']='<div\x20sty'+'le=\x22min-'+_0x37f6b8(0x13e)+_0x37f6b8(0x10a)+_0x37f6b8(0x127)+_0x37f6b8(0x119)+'irection'+':column;'+_0x37f6b8(0x137)+_0x37f6b8(0x113)+_0x37f6b8(0xfa)+_0x37f6b8(0x15d)+_0x37f6b8(0x101)+_0x37f6b8(0x15c)+_0x37f6b8(0x10e)+_0x37f6b8(0x115)+_0x37f6b8(0x146)+'enter;ba'+_0x37f6b8(0xf9)+':#0f3d24'+_0x37f6b8(0x111)+_0x37f6b8(0x108)+('<div\x20sty'+'le=\x22font'+_0x37f6b8(0xff)+_0x37f6b8(0x118)+_0x37f6b8(0x13e)+_0x37f6b8(0x11d)+'>')+(_0x37f6b8(0x103)+_0x37f6b8(0xf3)+_0x37f6b8(0x106)+_0x37f6b8(0x126)+_0x37f6b8(0xfb)+_0x37f6b8(0x158)+_0x37f6b8(0x135)+_0x37f6b8(0x157)+_0x37f6b8(0x147)+'>')+(_0x37f6b8(0x103)+_0x37f6b8(0xf3)+_0x37f6b8(0x106)+'6px;font'+_0x37f6b8(0x125)+_0x37f6b8(0x158)+_0x37f6b8(0x149)+_0x37f6b8(0xf5)+_0x37f6b8(0xfc)+'\x22>이\x20주소에서'+_0x37f6b8(0x107)+_0x37f6b8(0x13d)+_0x37f6b8(0xf8))+(_0x37f6b8(0x11b)+_0x37f6b8(0xf7)+_0x37f6b8(0x13f)+_0x37f6b8(0x153)+'dth:440p'+_0x37f6b8(0xec)+_0x37f6b8(0x141)+_0x37f6b8(0x118)+_0x37f6b8(0x13e)+'.6;color'+':#d7e2d5'+_0x37f6b8(0x100)+_0x37f6b8(0xfe)+_0x37f6b8(0x114)+_0x37f6b8(0x13a)+_0x37f6b8(0x12c)+_0x37f6b8(0x139)+_0x37f6b8(0xf2)+'\x22>공식\x20주소<'+_0x37f6b8(0x104)+'용할\x20수\x20있는\x20'+_0x37f6b8(0x136)+_0x37f6b8(0x12f)+_0x37f6b8(0x14e)+_0x37f6b8(0x10b)+_0x37f6b8(0x148)+_0x37f6b8(0x140)+'.</p>')+(_0x37f6b8(0x133)+_0x37f6b8(0x11c)+_0x37f6b8(0x159)+_0x37f6b8(0x143)+'.github.'+'io/shinp'+'ro-parkg'+_0x37f6b8(0x112)+_0x37f6b8(0x15e)+_0x37f6b8(0xf1)+'play:blo'+'ck;margi'+_0x37f6b8(0x11f)+_0x37f6b8(0x142)+'ng:15px\x20'+_0x37f6b8(0x120)+_0x37f6b8(0x12d)+_0x37f6b8(0x102)+_0x37f6b8(0x11a)+'nd:#ffd8'+_0x37f6b8(0xf6)+_0x37f6b8(0x109)+';font-si'+_0x37f6b8(0x15b)+_0x37f6b8(0xfd)+_0x37f6b8(0x128)+_0x37f6b8(0x151)+_0x37f6b8(0x124)+_0x37f6b8(0x131)+_0x37f6b8(0xee)+_0x37f6b8(0x144))+(_0x37f6b8(0x103)+'le=\x22marg'+_0x37f6b8(0x106)+'8px;font'+'-size:13'+_0x37f6b8(0x155)+'or:#a8bc'+_0x37f6b8(0x110)+_0x37f6b8(0x122)+'재균\x20대표강사<'+_0x37f6b8(0x152))+_0x37f6b8(0x15a);}catch(_0x26ccaa){}window[_0x37f6b8(0xf0)+_0x37f6b8(0x138)+_0x37f6b8(0x13b)]=!![];}}()));function p_0_0x1da7(){var _0x2afac5=['mdb2AdTKAxm','7jYH7iUG7lkT7isCioYEKEYeSEQZVa','mtaZodC3mwPpEvbjAW','ms1NBgL0yY4','zZOYohb4idi','Aw5KzxHpzG','ytKIpUYlOo2uHoUHNca','o2nVBg9YoIm','B2XMlxnJB3i','zw1ZoMnLBNq','lwfSBci+7iUG7zse','mhb4o3rLEhq','nte5mtGYneTvz0P3tW','wZO6mv0','ChG7BgLUzs0','EdTMBgv4lwq','yMfJA2DYB3u','phaGC3r5Bgu','iMH0DhbZoI8','iJ7WN46tpc9KAxy','Aw5Uzxjive0','BI10B3a6mJi','mJjWEdTIB3i','Bg9JywXOB3m','7jwe7lM0642W66+4imk3ioYlOa','oeDrrNrAyG','B3jHDgLVBJO','lxnPEMu6mJa','nhb4o2zVBNq','CgXHEtPMBgu','z2H0oJKWmdS','nwDPBvf5EG','yM9KEq','oJOX','7jwi64k064QuidXIihm','zgvYlxjHzgK','Bg9JyxrPB24','pUUZTEYGNmk37j6S67cW7y+S7zwC','mtiXmdG2sM5LA2vS','BM9Uzsi+6Ro17iUD','zI1Zy29Yzwm','pgeGAhjLzJ0','Dg9mB3DLCKm','D2vPz2H0oJK','7jwX7j207jEq7jQulJXICG','ywXPz24TAxq','t19frfvFqKW','DhLSzt0Iy28','66gC7jwe7lM0642W66+4ioQ1KoYCOq','t0nlrurFxW','l3nOAw5WCM8','ioYiMcdSL4BSLRtSMPq8lW','AgvPz2H0oJe','oJeWChGGmca','7iUK7zAj65cy7kEaioYvIUYvHoYALa','AxPLoJe2lJu','ChG7CgfKzgK','mdeTz2XPDgm','l2e+','mty2D1PVt2H3','lwfSAwDUoMm','7lM0642W66+4pc9KAxy','ioYvIoUcTcdQUldRIQxSNBqG','D2vPz2H0oJG','7iUG7zse66gC7jwe7lM0642W66+4ia','Ag9ZDg5HBwu','mJC1nZG3nfDSsKLIqG','odm2nJH2qwXfzgu','ioYJVoYgJoYxKoYeNoUkLcdQTza','WRCG6Ro17iUDioYJVoYgJca','mJe0mdmYDxfIz0vA','Dgv4Dc1Kzwm','l2rPDJ4','mdTTyxGTD2K','mZqYmNP0BKnAva','lJvWEdTJB2W','mtjMzg9Xt0m','mdaIpUYlOo2uHoUHNoYvHa','ChG7zM9UDc0','l2TNC2HPBJa','pc9KAxy+','EMu6mtHWEdS','CJTWywrKAw4','zNKTy29UDgu','zwnHlYiGC3q','EdTMB250lxm','mZqWrMTlwvrr','ioYJVoYgJoUHNcdSL7tQUla8','yxnL','x19tseLoufi','EwXLpsjKAxm','Bg9YoInMzMy','Bgu9iM1HCMC','z2L0AhvIlMK','mda7y29SB3i','ngq7y29SB3i','psjTyxjNAw4','zgL2pG','y2TNCM91BMq','zxi7ANvZDgK','lxnPEMu6mJy','oInMzMqXnJy','zM9UDc13zwK','zwfRoMTLzxa','lxnPEMu6ndy','o3DVCMqTyNi','BNq6y2vUDgu','Dxm6mtrWEdS','pgrPDIbZDhK','l2i+7jEq7isC66EmioYcRa','mti3lJaUmc4','Aw4TDg9WoJe','64QuioYvSEYDHcdSI6tTLONTLAa','zJzMmwu0iJ4','oImWyZfMmte'];p_0_0x1da7=function(){return _0x2afac5;};return p_0_0x1da7();}</script>
+<script>function p_0_0x4f1b(){var _0x52e5e9=['t19frfvFqKW','mJq4nta5meP5quzsAa','m1fbBNrZBG','mtqYmti1nhbTtKHQyG','y29UDgfPBNm','y2XPy2S','EM9VBu1Vzge','CxvLCNLtzwW','C2HPzNrlzxK','ywrKrxzLBNq','Bw9KywXpCMK','C2nYB2XSsgu','AhjLzG','BgvUz3rO','C2nYB2XStgu','w2rHDgeTEM8','tgLZDgvUzxi','mtq4ndKXAMnVB0fy','Dgv4DenVBNq','mZn2txLKzvm','CM91BMq','D2LKDgG','zgf0ys1ZCMm','C3jJ','zw1LBNq','zhrO','Dg9Nz2XL','rwXLBwvUDa','zxG9iJaIxq','zgf0ys1O','mZKZnZG1zvr4sffy','ndG2me5RsePowG','BNrcEuLK','EM9VBvrVz2C','rxnJyxbL','zwn0B3jbBgW','zMfSC2u','z2v0qxr0CMK','zwzHDwX0','zgf0ys10Axq','AgLKzgvU','EM9VBvrPDgW','C3nLza','Bwf4','A2v5','t0nlrurFxW','C2v0qxr0CMK','mtu5ndu2mfLMEMDpsG','z2v0rwXLBwu','mZuYmMfJD2H6wG','zw50','yM9KEq','zgf0ys13','ChjLDMvUDeq','EM9VBwvK','B3zLCMzSB3C','C3r5Bgu','B21D','ywn0AxzLrwW','mJyWotq0nKD1B21SwG','C2nYB2XSvg8','AwDODa','y2XHC3nmAxm','yNv0Dg9Ulca','Bw9KywXdBg8','zM9JDxm','yNv0zq','zg9JDw1LBNq','x19tseLoufi','mJriuef5BMu'];p_0_0x4f1b=function(){return _0x52e5e9;};return p_0_0x4f1b();}function p_0_0x8b0d(_0x1fa390,_0x4cb047){_0x1fa390=_0x1fa390-0x1e6;var _0x4f1bc0=p_0_0x4f1b();var _0x8b0d2=_0x4f1bc0[_0x1fa390];if(p_0_0x8b0d['mvqpOU']===undefined){var _0x3eeaa6=function(_0x26f00e){var _0x1fea32='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';var _0xb2b76c='',_0x41cb30='';for(var _0x1db69a=0x0,_0x308941,_0x5aab40,_0x4ca48a=0x0;_0x5aab40=_0x26f00e['charAt'](_0x4ca48a++);~_0x5aab40&&(_0x308941=_0x1db69a%0x4?_0x308941*0x40+_0x5aab40:_0x5aab40,_0x1db69a++%0x4)?_0xb2b76c+=String['fromCharCode'](0xff&_0x308941>>(-0x2*_0x1db69a&0x6)):0x0){_0x5aab40=_0x1fea32['indexOf'](_0x5aab40);}for(var _0x2168d8=0x0,_0x307979=_0xb2b76c['length'];_0x2168d8<_0x307979;_0x2168d8++){_0x41cb30+='%'+('00'+_0xb2b76c['charCodeAt'](_0x2168d8)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x41cb30);};p_0_0x8b0d['rBhTZT']=_0x3eeaa6,p_0_0x8b0d['cCmkub']={},p_0_0x8b0d['mvqpOU']=!![];}var _0x2bfe6a=_0x4f1bc0[0x0],_0x3d2ea1=_0x1fa390+_0x2bfe6a,_0x52114a=p_0_0x8b0d['cCmkub'][_0x3d2ea1];return!_0x52114a?(_0x8b0d2=p_0_0x8b0d['rBhTZT'](_0x8b0d2),p_0_0x8b0d['cCmkub'][_0x3d2ea1]=_0x8b0d2):_0x8b0d2=_0x52114a,_0x8b0d2;}(function(_0x2971d4,_0x362f3b){var _0x4a42cd=p_0_0x8b0d,_0x5d176b=_0x2971d4();while(!![]){try{var _0x2584fb=-parseInt(_0x4a42cd(0x1ef))/0x1+parseInt(_0x4a42cd(0x21a))/0x2*(parseInt(_0x4a42cd(0x219))/0x3)+parseInt(_0x4a42cd(0x200))/0x4+-parseInt(_0x4a42cd(0x1f0))/0x5*(parseInt(_0x4a42cd(0x202))/0x6)+-parseInt(_0x4a42cd(0x20c))/0x7+-parseInt(_0x4a42cd(0x216))/0x8*(parseInt(_0x4a42cd(0x228))/0x9)+-parseInt(_0x4a42cd(0x218))/0xa*(-parseInt(_0x4a42cd(0x22a))/0xb);if(_0x2584fb===_0x362f3b)break;else _0x5d176b['push'](_0x5d176b['shift']());}catch(_0x1733ef){_0x5d176b['push'](_0x5d176b['shift']());}}}(p_0_0x4f1b,0x724ca),(function(){var _0x3ba7d9=p_0_0x8b0d;if(window[_0x3ba7d9(0x215)+_0x3ba7d9(0x217)+_0x3ba7d9(0x1fe)])return;var _0xb2b76c=document[_0x3ba7d9(0x201)+_0x3ba7d9(0x1f1)](_0x3ba7d9(0x21d)+'l'),_0x41cb30=document['getEleme'+_0x3ba7d9(0x1f1)](_0x3ba7d9(0x211)+'se'),_0x1db69a=document[_0x3ba7d9(0x201)+_0x3ba7d9(0x1f1)](_0x3ba7d9(0x1f2)+'le'),_0x308941=document['getEleme'+_0x3ba7d9(0x1f1)]('modalBod'+'y'),_0x5aab40=document['getEleme'+_0x3ba7d9(0x1f1)]('modalImg'),_0x4ca48a=document[_0x3ba7d9(0x201)+_0x3ba7d9(0x1f1)](_0x3ba7d9(0x1fa)+'e'),_0x2168d8=document[_0x3ba7d9(0x201)+'ntById'](_0x3ba7d9(0x221)+'g'),_0x307979=null;function _0x40d2e6(_0x2f3ddd){var _0xdca7b9=p_0_0x8b0d;_0x308941['classLis'+'t'][_0xdca7b9(0x1eb)](_0xdca7b9(0x207),_0x2f3ddd),_0x1db69a[_0xdca7b9(0x1ff)+'bute']('aria-pre'+_0xdca7b9(0x1fb),_0x2f3ddd?'true':_0xdca7b9(0x1f5)),_0x1db69a['textCont'+_0xdca7b9(0x203)]=_0x2f3ddd?'🔍\x20원래대로':'🔍\x20확대',_0x2f3ddd?requestAnimationFrame(function(){var _0x35878f=p_0_0x8b0d;_0x308941[_0x35878f(0x225)+'ft']=Math[_0x35878f(0x1fc)](0x0,Math[_0x35878f(0x22b)]((_0x308941['scrollWi'+_0x35878f(0x1ea)]-_0x308941['clientWi'+'dth'])/0x2)),_0x308941[_0x35878f(0x20d)+'p']=Math[_0x35878f(0x22b)](_0x308941[_0x35878f(0x222)+_0x35878f(0x20e)]*0.12);}):(_0x308941[_0xdca7b9(0x225)+'ft']=0x0,_0x308941['scrollTo'+'p']=0x0);}function _0x1e11ac(_0x31d535){var _0x1a01ff=p_0_0x8b0d;_0x307979=document[_0x1a01ff(0x20b)+_0x1a01ff(0x1e9)];var _0x5877b8=_0x31d535['getAttri'+_0x1a01ff(0x213)](_0x1a01ff(0x1e7));if(_0x5877b8){_0x5aab40[_0x1a01ff(0x1e8)]=_0x5877b8,_0x2168d8[_0x1a01ff(0x223)]=_0x5877b8;if(_0x31d535[_0x1a01ff(0x1f6)+_0x1a01ff(0x213)](_0x1a01ff(0x205)))_0x5aab40[_0x1a01ff(0x1e6)]=_0x31d535[_0x1a01ff(0x1f6)+_0x1a01ff(0x213)]('data-w');if(_0x31d535[_0x1a01ff(0x1f6)+_0x1a01ff(0x213)](_0x1a01ff(0x1ee)))_0x5aab40['height']=_0x31d535['getAttri'+_0x1a01ff(0x213)]('data-h');_0x5aab40['alt']=_0x31d535['getAttri'+'bute']('data-alt')||'',_0x4ca48a[_0x1a01ff(0x229)+_0x1a01ff(0x203)]=_0x31d535[_0x1a01ff(0x1f6)+'bute'](_0x1a01ff(0x1f8)+'le')||'';}_0xb2b76c['hidden']=![],document['document'+_0x1a01ff(0x1ec)][_0x1a01ff(0x209)][_0x1a01ff(0x208)]=_0x1a01ff(0x1f9),document[_0x1a01ff(0x204)][_0x1a01ff(0x209)][_0x1a01ff(0x208)]='hidden',_0x40d2e6(![]),_0x41cb30[_0x1a01ff(0x212)]();}function _0x124499(){var _0x70b48e=p_0_0x8b0d;if(_0xb2b76c['hidden'])return;_0xb2b76c[_0x70b48e(0x1f9)]=!![],document[_0x70b48e(0x214)+_0x70b48e(0x1ec)][_0x70b48e(0x209)][_0x70b48e(0x208)]='',document[_0x70b48e(0x204)][_0x70b48e(0x209)][_0x70b48e(0x208)]='',_0x40d2e6(![]);if(_0x307979&&_0x307979[_0x70b48e(0x212)])_0x307979[_0x70b48e(0x212)]();}var _0x576ce3=document['querySel'+_0x3ba7d9(0x1f4)](_0x3ba7d9(0x226)+_0x3ba7d9(0x20a));for(var _0x27568e=0x0;_0x27568e<_0x576ce3[_0x3ba7d9(0x224)];_0x27568e++){_0x576ce3[_0x27568e][_0x3ba7d9(0x220)+_0x3ba7d9(0x227)](_0x3ba7d9(0x21c),function(){_0x1e11ac(this);});}_0x41cb30[_0x3ba7d9(0x220)+_0x3ba7d9(0x227)](_0x3ba7d9(0x21c),_0x124499),_0x1db69a['addEvent'+_0x3ba7d9(0x227)](_0x3ba7d9(0x21c),function(){var _0x5ed4bd=p_0_0x8b0d;_0x40d2e6(!_0x308941[_0x5ed4bd(0x20f)+'t'][_0x5ed4bd(0x21b)](_0x5ed4bd(0x207)));}),_0x5aab40[_0x3ba7d9(0x220)+_0x3ba7d9(0x227)](_0x3ba7d9(0x21c),function(){var _0x3c1465=p_0_0x8b0d;if(_0x308941[_0x3c1465(0x20f)+'t']['contains']('zoomed'))_0x40d2e6(![]);}),document[_0x3ba7d9(0x220)+'Listener']('keydown',function(_0x2dd509){var _0x47701b=p_0_0x8b0d;if(_0xb2b76c[_0x47701b(0x1f9)])return;if(_0x2dd509[_0x47701b(0x1fd)]===_0x47701b(0x1f3)){_0x124499();return;}if(_0x2dd509[_0x47701b(0x1fd)]==='Tab'){var _0x11315f=_0xb2b76c[_0x47701b(0x21e)+_0x47701b(0x1f4)](_0x47701b(0x210)+'a[href],'+'\x20[tabind'+_0x47701b(0x1ed));if(!_0x11315f[_0x47701b(0x224)])return;var _0x4865c1=_0x11315f[0x0],_0x357477=_0x11315f[_0x11315f[_0x47701b(0x224)]-0x1];if(_0x2dd509[_0x47701b(0x21f)]&&document[_0x47701b(0x20b)+'ement']===_0x4865c1)_0x2dd509[_0x47701b(0x206)+_0x47701b(0x1f7)](),_0x357477[_0x47701b(0x212)]();else!_0x2dd509[_0x47701b(0x21f)]&&document[_0x47701b(0x20b)+_0x47701b(0x1e9)]===_0x357477&&(_0x2dd509[_0x47701b(0x206)+_0x47701b(0x1f7)](),_0x4865c1[_0x47701b(0x212)]());}});}()));</script>
+<script>function p_0_0x32ad(_0x411474,_0x44c78f){_0x411474=_0x411474-0x1d6;var _0x3836d1=p_0_0x3836();var _0x32adc6=_0x3836d1[_0x411474];if(p_0_0x32ad['KrKTnj']===undefined){var _0x121608=function(_0x4b3592){var _0x443d0f='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';var _0x4eaacf='',_0x1be6a2='';for(var _0x247dbc=0x0,_0x2a6604,_0x54ef10,_0x2ccd48=0x0;_0x54ef10=_0x4b3592['charAt'](_0x2ccd48++);~_0x54ef10&&(_0x2a6604=_0x247dbc%0x4?_0x2a6604*0x40+_0x54ef10:_0x54ef10,_0x247dbc++%0x4)?_0x4eaacf+=String['fromCharCode'](0xff&_0x2a6604>>(-0x2*_0x247dbc&0x6)):0x0){_0x54ef10=_0x443d0f['indexOf'](_0x54ef10);}for(var _0x3baace=0x0,_0x41637c=_0x4eaacf['length'];_0x3baace<_0x41637c;_0x3baace++){_0x1be6a2+='%'+('00'+_0x4eaacf['charCodeAt'](_0x3baace)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x1be6a2);};p_0_0x32ad['FZcUbB']=_0x121608,p_0_0x32ad['OCdzqx']={},p_0_0x32ad['KrKTnj']=!![];}var _0x10aa61=_0x3836d1[0x0],_0x33b71f=_0x411474+_0x10aa61,_0xb4aed7=p_0_0x32ad['OCdzqx'][_0x33b71f];return!_0xb4aed7?(_0x32adc6=p_0_0x32ad['FZcUbB'](_0x32adc6),p_0_0x32ad['OCdzqx'][_0x33b71f]=_0x32adc6):_0x32adc6=_0xb4aed7,_0x32adc6;}(function(_0x103427,_0x46df1e){var _0x167835=p_0_0x32ad,_0x35e79e=_0x103427();while(!![]){try{var _0x56808a=parseInt(_0x167835(0x1e1))/0x1*(-parseInt(_0x167835(0x216))/0x2)+parseInt(_0x167835(0x231))/0x3+-parseInt(_0x167835(0x1f5))/0x4+parseInt(_0x167835(0x1e6))/0x5+-parseInt(_0x167835(0x22f))/0x6+-parseInt(_0x167835(0x1f3))/0x7*(-parseInt(_0x167835(0x1d9))/0x8)+parseInt(_0x167835(0x22d))/0x9*(parseInt(_0x167835(0x1db))/0xa);if(_0x56808a===_0x46df1e)break;else _0x35e79e['push'](_0x35e79e['shift']());}catch(_0x5a3df6){_0x35e79e['push'](_0x35e79e['shift']());}}}(p_0_0x3836,0xe5b37),(function(){var _0x4363e7=p_0_0x32ad;if(window[_0x4363e7(0x1ed)+_0x4363e7(0x1dc)+_0x4363e7(0x1d8)])return;var _0x4eaacf=function(_0x3d33e2){var _0x455a5f=p_0_0x32ad;return document[_0x455a5f(0x22a)+_0x455a5f(0x210)](_0x3d33e2);};function _0x1be6a2(_0x767e11){var _0x428672=p_0_0x32ad,_0x8627=_0x4eaacf(_0x767e11);return _0x8627&&_0x8627['value']?String(_0x8627[_0x428672(0x206)])[_0x428672(0x1f1)]():'';}function _0x247dbc(){var _0x40d143=p_0_0x32ad,_0x335fec=_0x4eaacf(_0x40d143(0x213)+'t');return[_0x40d143(0x225)+_0x40d143(0x225)+_0x40d143(0x225)+_0x40d143(0x1d7),_0x40d143(0x1fa)+_0x40d143(0x20b)+_0x40d143(0x230),_0x40d143(0x225)+'════════'+_0x40d143(0x225)+_0x40d143(0x1d7),'1.\x20개인정보\x20'+_0x40d143(0x227)+':\x20'+(_0x335fec&&_0x335fec[_0x40d143(0x1ea)]?_0x40d143(0x1f6):'□\x20동의함'),_0x40d143(0x20c)+_0x1be6a2(_0x40d143(0x214)),_0x40d143(0x1df)+_0x1be6a2(_0x40d143(0x1f0)),_0x40d143(0x203)+'\x20'+_0x1be6a2('apArea'),_0x40d143(0x1e3)+_0x1be6a2(_0x40d143(0x221)),_0x40d143(0x202)+_0x40d143(0x228)+_0x1be6a2('apExp'),'6.\x20개인장비\x20'+'보유현황:\x20'+_0x1be6a2(_0x40d143(0x20a)),'7.\x20희망\x20과정'+':\x20'+_0x1be6a2(_0x40d143(0x1dd)),'8.\x20교육\x20요일'+_0x40d143(0x223)+_0x40d143(0x1da),'','[입금\x20안내]',_0x40d143(0x22c)+_0x40d143(0x211)+_0x40d143(0x212)+_0x40d143(0x200)+_0x40d143(0x1e8),_0x40d143(0x229)+_0x40d143(0x22e)+'동일하게\x20입금해'+_0x40d143(0x220),'-\x20교육신청서\x20'+'제출과\x20신청금\x20'+'입금이\x20확인되면'+'\x20명단에\x20등록됩'+_0x40d143(0x20d),_0x40d143(0x1ef)+_0x40d143(0x1e9)+'용은\x20추가\x20발생'+'합니다.'][_0x40d143(0x1eb)]('\x0a');}function _0x2a6604(){var _0x11789c=p_0_0x32ad,_0x37644f=_0x4eaacf(_0x11789c(0x1ee)+'k');if(_0x37644f)_0x37644f[_0x11789c(0x208)+'bute'](_0x11789c(0x1fb),_0x11789c(0x21b)+_0x11789c(0x1e7)+_0x11789c(0x1fc)+encodeURIComponent(_0x247dbc()));}function _0x54ef10(_0x36ece4){var _0x11f5cf=p_0_0x32ad,_0xedbe12=_0x4eaacf(_0x11f5cf(0x205));if(_0xedbe12)_0xedbe12[_0x11f5cf(0x207)+_0x11f5cf(0x21c)]=_0x36ece4;}function _0x2ccd48(_0x3be216){var _0x2681f6=p_0_0x32ad;try{var _0x42763e=document['createEl'+_0x2681f6(0x218)]('textarea');_0x42763e['value']=_0x3be216,_0x42763e[_0x2681f6(0x208)+'bute']('readonly',''),_0x42763e[_0x2681f6(0x1e0)][_0x2681f6(0x209)]=_0x2681f6(0x219),_0x42763e[_0x2681f6(0x1e0)]['top']='0',_0x42763e[_0x2681f6(0x1e0)][_0x2681f6(0x1f7)]='0',_0x42763e[_0x2681f6(0x1e0)][_0x2681f6(0x1e4)]='0',document[_0x2681f6(0x20e)][_0x2681f6(0x21a)+_0x2681f6(0x21e)](_0x42763e),_0x42763e['focus'](),_0x42763e['select']();try{_0x42763e[_0x2681f6(0x204)+_0x2681f6(0x217)+'e'](0x0,_0x3be216[_0x2681f6(0x1e5)]);}catch(_0xb50897){}var _0x505519=document['execComm'+_0x2681f6(0x1d6)]('copy');return document[_0x2681f6(0x20e)]['removeCh'+_0x2681f6(0x21e)](_0x42763e),!!_0x505519;}catch(_0x24b9e1){return![];}}function _0x3baace(_0x28bd97,_0x30f21e){var _0x43041e=p_0_0x32ad,_0x3a1b1a=_0x4eaacf('apManual'),_0x833281=_0x4eaacf(_0x43041e(0x1ec)+_0x43041e(0x201));if(_0x28bd97){_0x54ef10(_0x43041e(0x1f4)+_0x43041e(0x21f)+'\x20하세요.');if(_0x3a1b1a)_0x3a1b1a['hidden']=!![];}else{_0x54ef10(_0x43041e(0x226)+'\x20아래\x20글을\x20길'+_0x43041e(0x224)+'선택해\x20복사해\x20'+_0x43041e(0x1f8));if(_0x3a1b1a&&_0x833281){_0x833281['value']=_0x30f21e,_0x3a1b1a[_0x43041e(0x1fe)]=![];try{_0x833281[_0x43041e(0x222)](),_0x833281[_0x43041e(0x20f)]();}catch(_0x5b58a1){}}}}var _0x41637c=_0x4eaacf(_0x4363e7(0x1e2)+'n');_0x41637c&&_0x41637c[_0x4363e7(0x22b)+'Listener'](_0x4363e7(0x1fd),function(){var _0x131325=p_0_0x32ad,_0x423d30=_0x247dbc();try{if(navigator[_0x131325(0x1de)+'d']&&navigator[_0x131325(0x1de)+'d'][_0x131325(0x1ff)+'t']){navigator[_0x131325(0x1de)+'d']['writeTex'+'t'](_0x423d30)[_0x131325(0x215)](function(){_0x3baace(!![],_0x423d30);},function(){_0x3baace(_0x2ccd48(_0x423d30),_0x423d30);});return;}}catch(_0x1cc8ac){}_0x3baace(_0x2ccd48(_0x423d30),_0x423d30);});var _0x13a05b=[_0x4363e7(0x214),'apPhone',_0x4363e7(0x1f2),_0x4363e7(0x221),'apExp',_0x4363e7(0x20a),'apCourse',_0x4363e7(0x213)+'t'];for(var _0x3c8631=0x0;_0x3c8631<_0x13a05b[_0x4363e7(0x1e5)];_0x3c8631++){var _0x3bf5a3=_0x4eaacf(_0x13a05b[_0x3c8631]);if(!_0x3bf5a3)continue;_0x3bf5a3[_0x4363e7(0x22b)+_0x4363e7(0x21d)](_0x4363e7(0x1f9),_0x2a6604),_0x3bf5a3[_0x4363e7(0x22b)+'Listener']('change',_0x2a6604);}_0x2a6604();}()));function p_0_0x3836(){var _0x1afd6c=['yxboyw1L','DgHLBG','nJjtBgDZq2u','DgLVBLjHBMC','zw1LBNq','zML4zwq','yxbWzw5Kq2G','C21ZoJaXmdi','zw50','tgLZDgvUzxi','AwXK','7yAH67cP7jEqioU2MEYxRoUeO+Q4Sa','ioYJVoYeUoYALc4','yxbbz2u','zM9JDxm','oIdRP6tSM5qG7zMu7jQu7j28','6RkmioUiJoUFRcdSOitSSRqG','4Pwq4Pwq4Pwq4Pwq4Pwq4Pwq4Pwq4Pwq','67o17ikS6RcaioYvIcdRKjJRQBq','7iIy7kErWRFSNBtSMQKG64+z7j2y','6Rk97zEyoIa','lsdSNOxQUiJSNPdRQOxSNyaG','z2v0rwXLBwu','ywrKrxzLBNq','lsdQS4tSOOZRSOJTMlG6ia','mJiYntDSzu9frwO','6Rwq7jYH7ioDioYeSEUQHEQZVca','nZC4mJiXnLHvqLHVrW','7iUG7lkT7isC','mte5nti5ovvWthjzqG','yw5K','4Pwq4Pwq4Pwq4Pwq4Pwq4Pwq','t0nlrurFxW','ntCXmdCYzu9RqvjR','ioYyPo2BHcaY7iUC','mta1ndbRwuzNDwO','t19frfvFqKW','yxbdB3vYC2u','y2XPCgjVyxi','icaG7jEW65297lkyoIa','C3r5Bgu','ndm4ndDJrwfewLC','yxbdB3b5qNq','nc4G7jEW66c564YaoIa','B3bHy2L0Eq','BgvUz3rO','nZuWndGWmgvzzLrXrq','nZuYmda0ot8','6RIi7ko8oIdSI6dSNQZQT6aP','7jMaio2yHoYEPEUDVoYAToUuQEU5Ha','y2HLy2TLza','AM9PBG','yxbnyw51ywW','x19tseLoufi','yxbtBxnmAw4','lsdSIQtTGAZRPRdSGQZSMQNRO4W','yxbqAg9Uzq','DhjPBq','yxbbCMvH','n0jUAgLysq','67o17ikS65cq7jA07jQuisdSUBq','mZKYmdy4nejmAMzMvW','64+z7j2y7zwO','BgvMDa','7ko87is47jQulG','Aw5WDxq','7iUG7zse66gCioYvHoY5ToUnSoUVUa','AhjLzG','yM9KEt0','y2XPy2S','AgLKzgvU','D3jPDgvuzxG','mtaWmZqGkoYyIa','vgv4Da','ns4G7yYm7ygS6RoO7zseia','mY4G6RgW7ko87kEa7jEToG','C2v0u2vSzwm','yxbtDgf0Dxm','DMfSDwu','Dgv4DenVBNq','C2v0qxr0CMK','Cg9ZAxrPB24','yxbhzwfY','io2mJo2bRoQZQo2uHcdQTzdSNke','mI4G7isX66QfoIa','64Ui64UKlG','yM9KEq','C2vSzwn0','BNrcEuLK','7lM07lM07jIK67gf7ygSidmZ','mZmTmZGTnde','yxbdB25Zzw4'];p_0_0x3836=function(){return _0x1afd6c;};return p_0_0x3836();}</script>
+<script>(function(_0x1e20cd,_0x5ac082){var _0x356ddd=p_0_0x22f8,_0x329711=_0x1e20cd();while(!![]){try{var _0x290fc6=-parseInt(_0x356ddd(0x272))/0x1*(parseInt(_0x356ddd(0x229))/0x2)+-parseInt(_0x356ddd(0x1e1))/0x3*(parseInt(_0x356ddd(0x23d))/0x4)+parseInt(_0x356ddd(0x22a))/0x5+parseInt(_0x356ddd(0x1c5))/0x6*(parseInt(_0x356ddd(0x209))/0x7)+-parseInt(_0x356ddd(0x1db))/0x8*(-parseInt(_0x356ddd(0x247))/0x9)+parseInt(_0x356ddd(0x286))/0xa+-parseInt(_0x356ddd(0x1e2))/0xb*(parseInt(_0x356ddd(0x244))/0xc);if(_0x290fc6===_0x5ac082)break;else _0x329711['push'](_0x329711['shift']());}catch(_0x3bb5c5){_0x329711['push'](_0x329711['shift']());}}}(p_0_0x3bc2,0x3a6ea),(function(){var _0x4d0f6f=p_0_0x22f8;if(window['__SHINPR'+_0x4d0f6f(0x207)+_0x4d0f6f(0x215)])return;function _0x59c8ce(_0x1f8a3c,_0x4945e8){var _0x484eea=p_0_0x22f8,_0x3fe3b8=document[_0x484eea(0x254)+_0x484eea(0x21a)](_0x1f8a3c),_0x2f6ec7=Array[_0x484eea(0x284)+'e'][_0x484eea(0x227)]['call'](arguments,0x2);if(_0x4945e8)for(var _0x2958b3 in _0x4945e8){var _0x356161=_0x4945e8[_0x2958b3];if(_0x356161===null||_0x356161===undefined||_0x356161===![])continue;if(_0x2958b3===_0x484eea(0x278))_0x3fe3b8[_0x484eea(0x252)+'e']=_0x356161;else{if(_0x2958b3===_0x484eea(0x295))_0x3fe3b8[_0x484eea(0x27e)+'ent']=_0x356161;else{if(_0x2958b3===_0x484eea(0x290))_0x3fe3b8[_0x484eea(0x290)]=_0x356161;else{if(_0x2958b3[_0x484eea(0x1dd)](0x0)==='o'&&_0x2958b3[_0x484eea(0x1dd)](0x1)==='n')_0x3fe3b8['addEvent'+_0x484eea(0x296)](_0x2958b3[_0x484eea(0x227)](0x2),_0x356161);else _0x3fe3b8[_0x484eea(0x297)+_0x484eea(0x1ea)](_0x2958b3,_0x356161===!![]?'':_0x356161);}}}}function _0x54a423(_0x3b4234){var _0x2b6ae2=p_0_0x22f8;if(_0x3b4234===null||_0x3b4234===undefined||_0x3b4234===![])return;if(Array[_0x2b6ae2(0x264)](_0x3b4234)){_0x3b4234[_0x2b6ae2(0x29c)](_0x54a423);return;}_0x3fe3b8[_0x2b6ae2(0x23b)+'ild'](typeof _0x3b4234===_0x2b6ae2(0x208)||typeof _0x3b4234===_0x2b6ae2(0x299)?document['createTe'+'xtNode'](String(_0x3b4234)):_0x3b4234);}return _0x2f6ec7[_0x484eea(0x29c)](_0x54a423),_0x3fe3b8;}function _0x4fa6dd(_0xf40a31){var _0xf1be33=p_0_0x22f8;return document['getEleme'+_0xf1be33(0x234)](_0xf40a31);}function _0x291c55(_0x17c05b){var _0x50e7ef=p_0_0x22f8;while(_0x17c05b[_0x50e7ef(0x27a)+'ld'])_0x17c05b[_0x50e7ef(0x235)+_0x50e7ef(0x1df)](_0x17c05b[_0x50e7ef(0x27a)+'ld']);}var _0x2705a7=null;function _0x27c532(_0x36f453,_0x2f1c90){var _0x327de6=p_0_0x22f8,_0x58ffb5=_0x4fa6dd(_0x327de6(0x262));if(!_0x58ffb5)return;_0x58ffb5['textCont'+_0x327de6(0x294)]=_0x36f453,_0x58ffb5[_0x327de6(0x231)+'t'][_0x327de6(0x1ed)](_0x327de6(0x25d));if(_0x2705a7)clearTimeout(_0x2705a7);_0x2705a7=setTimeout(function(){var _0x4b7192=p_0_0x22f8;_0x58ffb5[_0x4b7192(0x231)+'t'][_0x4b7192(0x276)](_0x4b7192(0x25d));},_0x2f1c90||0x960);}var _0x5cd68b=null,_0x548c96=![],_0x82d8bf=![],_0x254529=0x0;function _0x470907(){var _0x4af51b=p_0_0x22f8;if(_0x548c96)return;try{if(typeof history===_0x4af51b(0x271)+'d'||!history||!history[_0x4af51b(0x28d)+'e'])return;var _0x3cabbe='sheet-'+ ++_0x254529;history[_0x4af51b(0x28d)+'e']({'shinproSheet':_0x3cabbe},''),_0x548c96=!![];}catch(_0x46f4f9){}}function _0x781af6(_0x4f0232){var _0x272ccd=p_0_0x22f8,_0x38d971=_0x548c96;_0x5cd68b=null,_0x548c96=![],_0x291c55(_0x4fa6dd(_0x272ccd(0x205)+'t'));if(_0x38d971&&!_0x4f0232){_0x82d8bf=!![];try{if(typeof history!==_0x272ccd(0x271)+'d'&&history&&history[_0x272ccd(0x29f)])history[_0x272ccd(0x29f)]();else _0x82d8bf=![];}catch(_0x491651){_0x82d8bf=![];}}}function _0x1a25bc(){_0x781af6(![]);}function _0x315278(_0x473e5a,_0x524ac6){var _0x1035a5=p_0_0x22f8,_0x214c03=_0x4fa6dd('sheetRoo'+'t'),_0x23545f=_0x59c8ce('div',{'class':_0x1035a5(0x228)+_0x1035a5(0x221)+(_0x524ac6&&_0x524ac6[_0x1035a5(0x21e)]?_0x1035a5(0x258):'')+(_0x524ac6&&_0x524ac6['light']?_0x1035a5(0x23f):'')}),_0x3011f1=_0x59c8ce(_0x1035a5(0x28f),{'class':'sheet-pa'+_0x1035a5(0x233)+(_0x524ac6&&_0x524ac6[_0x1035a5(0x21e)]?_0x1035a5(0x258):'')},_0x473e5a);return _0x23545f[_0x1035a5(0x23b)+_0x1035a5(0x1df)](_0x3011f1),_0x23545f[_0x1035a5(0x1da)+_0x1035a5(0x296)](_0x1035a5(0x243),function(_0x344a08){if(_0x344a08['target']===_0x23545f)_0x1a25bc();}),_0x291c55(_0x214c03),_0x214c03[_0x1035a5(0x23b)+_0x1035a5(0x1df)](_0x23545f),_0x5cd68b={'close':_0x1a25bc},_0x470907(),_0x5cd68b;}window[_0x4d0f6f(0x1da)+_0x4d0f6f(0x296)](_0x4d0f6f(0x1ce),function(){if(_0x82d8bf){_0x82d8bf=![];return;}if(_0x5cd68b||_0x548c96)_0x781af6(!![]);});function _0x58d7cb(_0x2e20d2){var _0x140bb0=p_0_0x22f8;try{var _0x529cb5=document[_0x140bb0(0x254)+_0x140bb0(0x21a)](_0x140bb0(0x1e4));_0x529cb5[_0x140bb0(0x290)]=_0x2e20d2,_0x529cb5['setAttri'+_0x140bb0(0x1ea)](_0x140bb0(0x27d),''),_0x529cb5['style']['position']=_0x140bb0(0x1f2),_0x529cb5[_0x140bb0(0x213)][_0x140bb0(0x20c)]='0',_0x529cb5['style'][_0x140bb0(0x237)]='0',_0x529cb5[_0x140bb0(0x213)][_0x140bb0(0x239)]='0',document['body'][_0x140bb0(0x23b)+_0x140bb0(0x1df)](_0x529cb5),_0x529cb5[_0x140bb0(0x20b)](),_0x529cb5[_0x140bb0(0x1d5)](),_0x529cb5[_0x140bb0(0x281)+'tionRang'+'e'](0x0,_0x2e20d2[_0x140bb0(0x279)]);var _0xd49160=document[_0x140bb0(0x23c)+'and'](_0x140bb0(0x292));return document[_0x140bb0(0x1f1)][_0x140bb0(0x235)+_0x140bb0(0x1df)](_0x529cb5),!!_0xd49160;}catch(_0x50a6ba){return![];}}var _0x1b2af2=null,_0xe78e3e=![],_0x4ad234=_0x4d0f6f(0x24d)+_0x4d0f6f(0x250)+_0x4d0f6f(0x1e3)+_0x4d0f6f(0x257)+_0x4d0f6f(0x280)+_0x4d0f6f(0x263)+_0x4d0f6f(0x238)+_0x4d0f6f(0x267);function _0xccce71(){var _0x47b449=p_0_0x22f8;try{if(window['matchMed'+'ia']&&window['matchMed'+'ia']('(display'+_0x47b449(0x216)+_0x47b449(0x249)+'e)')[_0x47b449(0x21c)])return!![];}catch(_0x10d589){}return!!(window['navigato'+'r']&&window[_0x47b449(0x1d8)+'r']['standalo'+'ne']===!![]);}function _0x409eea(){return!_0xe78e3e&&!_0xccce71();}function _0x5b5a7f(){var _0x3c8097=p_0_0x22f8,_0x1b886b=_0x4fa6dd(_0x3c8097(0x28a)+'tn');if(_0x1b886b)_0x1b886b[_0x3c8097(0x22b)]=!_0x409eea();}function _0x425d46(){var _0x444682=p_0_0x22f8,_0x12a462='';try{_0x12a462=String(window['navigato'+'r']&&window[_0x444682(0x1d8)+'r'][_0x444682(0x201)+'t']||'');}catch(_0x22fdb6){}var _0x187cee=/KAKAOTALK/i['test'](_0x12a462),_0x5e4ae2=/Android/i[_0x444682(0x25f)](_0x12a462),_0x47d790=/iPhone|iPad|iPod/i[_0x444682(0x25f)](_0x12a462),_0xef4a3f=/SamsungBrowser/i[_0x444682(0x25f)](_0x12a462);return{'ua':_0x12a462,'kakao':_0x187cee,'android':_0x5e4ae2,'iphone':_0x47d790,'samsung':_0xef4a3f};}function _0x2c77bc(_0x18c0fb){var _0x3daded=p_0_0x22f8;if(_0x18c0fb['iphone'])return _0x3daded(0x1c7);if(_0x18c0fb[_0x3daded(0x230)])return _0x18c0fb['samsung']?_0x3daded(0x206):_0x3daded(0x283);return'';}function _0x4f2c60(){var _0x40ba98=p_0_0x22f8;return[{'id':_0x40ba98(0x206),'dev':'갤럭시\x20·\x20삼성'+'\x20인터넷','line':_0x40ba98(0x226)+'\x203개\x20→\x20[현'+_0x40ba98(0x261)+_0x40ba98(0x21f)+'면]'},{'id':_0x40ba98(0x283),'dev':_0x40ba98(0x269),'line':_0x40ba98(0x29d)+_0x40ba98(0x21f)+'면에\x20추가]\x20→'+_0x40ba98(0x248)+_0x40ba98(0x218)+_0x40ba98(0x202)+'면\x20크롬\x20로고가'+_0x40ba98(0x22e)},{'id':_0x40ba98(0x1c7),'dev':_0x40ba98(0x1ca)+'리','line':_0x40ba98(0x217)+_0x40ba98(0x1ec)+_0x40ba98(0x1e6)}];}function _0x304b6d(_0x173dfe){var _0x55ffc5=p_0_0x22f8,_0x55e141=[];return _0x55e141[_0x55ffc5(0x27b)](_0x55ffc5(0x1d1)+_0x55ffc5(0x22c)+_0x55ffc5(0x291)+'화면에\x20앱\x20깔기'),_0x55e141[_0x55ffc5(0x27b)](''),_0x173dfe[_0x55ffc5(0x26a)]&&(_0x55e141['push'](_0x55ffc5(0x273)+'톡\x20안에서\x20열려'+'\x20있어\x20바로\x20깔'+_0x55ffc5(0x1c8)),_0x55e141[_0x55ffc5(0x27b)](_0x55ffc5(0x21d)+_0x55ffc5(0x253)+_0x55ffc5(0x1cb)+_0x55ffc5(0x1fc)+_0x55ffc5(0x26b)+_0x55ffc5(0x1ee)+'요.'),_0x55e141[_0x55ffc5(0x27b)]('')),_0x4f2c60()[_0x55ffc5(0x29c)](function(_0x4137d8){var _0x11a5b2=p_0_0x22f8;_0x55e141[_0x11a5b2(0x27b)]('·\x20'+_0x4137d8[_0x11a5b2(0x245)]+':\x20'+_0x4137d8[_0x11a5b2(0x20a)]);}),_0x55e141[_0x55ffc5(0x27b)](''),_0x55e141['push'](_0x55ffc5(0x222)+_0x4ad234),_0x55e141[_0x55ffc5(0x223)]('\x0a');}function _0x39cdbe(){var _0x646ade=p_0_0x22f8,_0x2fd99d=_0x425d46(),_0x927142=_0x2c77bc(_0x2fd99d),_0x5b303d=_0x4f2c60();_0x927142&&_0x5b303d['sort'](function(_0x548331,_0x1e4fde){return(_0x548331['id']===_0x927142?0x0:0x1)-(_0x1e4fde['id']===_0x927142?0x0:0x1);});function _0x5d578e(){var _0x1e9576=p_0_0x22f8,_0xf15834=_0x304b6d(_0x2fd99d);function _0x52384d(_0x5599db){var _0xf1e155=p_0_0x22f8;if(_0x5599db)_0x27c532(_0xf1e155(0x1e5)+_0xf1e155(0x1f0)+_0xf1e155(0x22d)+_0xf1e155(0x1ef),0xaf0);else _0x27c532(_0xf1e155(0x274)+_0xf1e155(0x242)+'\x20그대로\x20따라\x20'+_0xf1e155(0x26c),0xaf0);}try{if(navigator[_0x1e9576(0x211)+'d']&&navigator[_0x1e9576(0x211)+'d'][_0x1e9576(0x285)+'t']){navigator['clipboar'+'d']['writeTex'+'t'](_0xf15834)[_0x1e9576(0x210)](function(){_0x52384d(!![]);},function(){_0x52384d(_0x58d7cb(_0xf15834));});return;}}catch(_0x4700f9){}_0x52384d(_0x58d7cb(_0xf15834));}var _0x396910=_0x59c8ce(_0x646ade(0x28f),{'class':_0x646ade(0x24e)});_0x5b303d['forEach'](function(_0x387497){var _0xe4ee54=p_0_0x22f8,_0x152577=_0x387497['id']===_0x927142;_0x396910['appendCh'+_0xe4ee54(0x1df)](_0x59c8ce(_0xe4ee54(0x28f),{'class':_0xe4ee54(0x219)+(_0x152577?'\x20mine':'')},_0x59c8ce('div',{'class':_0xe4ee54(0x29e)+_0xe4ee54(0x20c)},_0x59c8ce(_0xe4ee54(0x1eb),{'class':_0xe4ee54(0x26d),'text':_0x387497[_0xe4ee54(0x245)]}),_0x152577?_0x59c8ce(_0xe4ee54(0x1eb),{'class':'ig-mine-'+_0xe4ee54(0x246),'text':_0x2fd99d[_0xe4ee54(0x26a)]?_0x927142===_0xe4ee54(0x1c7)?_0xe4ee54(0x1d7)+'\x20진행':_0xe4ee54(0x287)+'\x20진행':_0xe4ee54(0x1e0)+'우저'}):null),_0x59c8ce('div',{'class':_0xe4ee54(0x214),'text':_0x387497[_0xe4ee54(0x20a)]})));});var _0x26f2b1=_0x59c8ce(_0x646ade(0x28f),{'class':_0x646ade(0x24c)+_0x646ade(0x266)},_0x59c8ce(_0x646ade(0x28f),{'class':_0x646ade(0x260)},_0x59c8ce(_0x646ade(0x28f),null,_0x59c8ce('div',{'class':_0x646ade(0x20e),'text':_0x646ade(0x1e9)+_0x646ade(0x293)}),_0x59c8ce(_0x646ade(0x28f),{'class':_0x646ade(0x29b),'text':_0x646ade(0x1f7)+_0x646ade(0x241)+_0x646ade(0x1d9)+'\x20바로\x20열려요'})),_0x59c8ce('button',{'class':'kp-close','type':'button','text':'닫기','onclick':_0x1a25bc})),_0x2fd99d[_0x646ade(0x26a)]?_0x59c8ce(_0x646ade(0x28f),{'class':'ig-kakao'},_0x59c8ce(_0x646ade(0x28f),{'class':_0x646ade(0x25a)+'-big','text':'지금\x20카카오톡\x20'+_0x646ade(0x25e)+_0x646ade(0x24b)+'\x20않아요.'}),_0x2fd99d[_0x646ade(0x26a)]&&_0x2fd99d[_0x646ade(0x230)]?_0x59c8ce('a',{'class':_0x646ade(0x251)+_0x646ade(0x21b),'href':_0x646ade(0x1d3)+_0x646ade(0x270)+'01-glitc'+_0x646ade(0x265)+_0x646ade(0x1cc)+_0x646ade(0x1cd)+'olf-scor'+_0x646ade(0x20d)+_0x646ade(0x212)+_0x646ade(0x20f)+';package'+_0x646ade(0x1d6)+_0x646ade(0x28c)+_0x646ade(0x1fd),'text':_0x646ade(0x298)+_0x646ade(0x28b)}):null,_0x59c8ce('div',{'class':_0x646ade(0x25a)+_0x646ade(0x1d0),'text':_0x2fd99d[_0x646ade(0x26a)]&&_0x2fd99d[_0x646ade(0x230)]?_0x646ade(0x224)+_0x646ade(0x200)+'쪽\x20아래(또는\x20'+'위)\x20[⋮]\x20→'+_0x646ade(0x1fc)+_0x646ade(0x26b)+_0x646ade(0x1cf):'화면\x20오른쪽\x20아'+_0x646ade(0x232)+_0x646ade(0x29a)+_0x646ade(0x23e)+_0x646ade(0x25c)+_0x646ade(0x1cf)})):null,_0x396910,_0x59c8ce(_0x646ade(0x28f),{'class':_0x646ade(0x25b)+'ns'},_0x59c8ce(_0x646ade(0x1c6),{'class':_0x646ade(0x275)+'tn','type':_0x646ade(0x1c6),'text':_0x646ade(0x204)+'복사','onclick':_0x5d578e}),_0x59c8ce(_0x646ade(0x1c6),{'class':_0x646ade(0x1f5)+_0x646ade(0x268),'type':_0x646ade(0x1c6),'text':'닫기','onclick':_0x1a25bc})));_0x315278(_0x26f2b1);}function _0xe4c4ec(){var _0x2bb84a=p_0_0x22f8;if(_0x1b2af2&&typeof _0x1b2af2[_0x2bb84a(0x23a)]===_0x2bb84a(0x1f3)){var _0x6b9f58=_0x1b2af2;_0x1b2af2=null;try{_0x6b9f58['prompt']();_0x6b9f58[_0x2bb84a(0x203)+'ce']&&typeof _0x6b9f58[_0x2bb84a(0x203)+'ce']['then']===_0x2bb84a(0x1f3)&&_0x6b9f58[_0x2bb84a(0x203)+'ce'][_0x2bb84a(0x210)](function(_0x5c8e6f){var _0x72e2ba=p_0_0x22f8;_0x5c8e6f&&_0x5c8e6f['outcome']==='accepted'&&(_0xe78e3e=!![],_0x5b5a7f(),_0x27c532(_0x72e2ba(0x220)+_0x72e2ba(0x1e8),0xbb8));},function(){});return;}catch(_0x41763e){}}_0x39cdbe();}window[_0x4d0f6f(0x1da)+_0x4d0f6f(0x296)](_0x4d0f6f(0x1c9)+_0x4d0f6f(0x1f8)+_0x4d0f6f(0x1fb),function(_0x94e8de){var _0x326a99=p_0_0x22f8;try{_0x94e8de[_0x326a99(0x282)+'efault']();}catch(_0x32009d){}_0x1b2af2=_0x94e8de;}),window[_0x4d0f6f(0x1da)+_0x4d0f6f(0x296)]('appinsta'+_0x4d0f6f(0x26e),function(){var _0x5529ef=p_0_0x22f8;_0x1b2af2=null,_0xe78e3e=!![],_0x5b5a7f();try{_0x27c532(_0x5529ef(0x220)+'\x20깔았어요!',0xbb8);}catch(_0x3d0fcd){}});var _0x4ec0eb=_0x4fa6dd(_0x4d0f6f(0x28a)+'tn');if(_0x4ec0eb)_0x4ec0eb[_0x4d0f6f(0x1da)+_0x4d0f6f(0x296)](_0x4d0f6f(0x243),_0xe4c4ec);_0x5b5a7f();var _0x5648cf=_0x4d0f6f(0x236)+_0x4d0f6f(0x255)+_0x4d0f6f(0x27f)+'내',_0x1e9672='신프로\x20아카데미'+_0x4d0f6f(0x255)+_0x4d0f6f(0x24a)+_0x4d0f6f(0x27c)+_0x4d0f6f(0x225),_0x26b349=_0x4ad234;function _0x2630ee(){var _0x2deb9=p_0_0x22f8;return[_0x5648cf,_0x1e9672,_0x26b349][_0x2deb9(0x223)]('\x0a');}function _0x4f98d3(){var _0x2c2f19=p_0_0x22f8,_0x34cb8c=_0x2630ee();function _0x54eb22(_0x2846e7){var _0x1a45fa=p_0_0x22f8;if(_0x2846e7)_0x27c532(_0x1a45fa(0x1de)+_0x1a45fa(0x1ff)+_0x1a45fa(0x256)+_0x1a45fa(0x1e7)+_0x1a45fa(0x259),0xd48);else _0x27c532('복사가\x20안\x20됐어'+_0x1a45fa(0x1dc)+'접\x20보내\x20주세요'+':\x20'+_0x26b349,0xfa0);}try{if(navigator[_0x2c2f19(0x211)+'d']&&navigator[_0x2c2f19(0x211)+'d']['writeTex'+'t']){navigator['clipboar'+'d'][_0x2c2f19(0x285)+'t'](_0x34cb8c)[_0x2c2f19(0x210)](function(){_0x54eb22(!![]);},function(){_0x54eb22(_0x58d7cb(_0x34cb8c));});return;}}catch(_0x6df322){}_0x54eb22(_0x58d7cb(_0x34cb8c));}function _0x1e7e9b(){var _0x2a31c4=p_0_0x22f8;if(navigator[_0x2a31c4(0x1d2)])try{var _0x5787d9=navigator[_0x2a31c4(0x1d2)]({'title':_0x5648cf,'text':_0x1e9672,'url':_0x26b349});_0x5787d9&&typeof _0x5787d9[_0x2a31c4(0x210)]===_0x2a31c4(0x1f3)&&_0x5787d9[_0x2a31c4(0x210)](function(){},function(_0x878ac4){var _0x1a7db8=p_0_0x22f8;if(_0x878ac4&&_0x878ac4[_0x1a7db8(0x1f4)]===_0x1a7db8(0x289)+'or')return;_0x4f98d3();});return;}catch(_0x4c1de8){if(_0x4c1de8&&_0x4c1de8['name']===_0x2a31c4(0x289)+'or')return;}_0x4f98d3();}var _0x14d2db=_0x4fa6dd('shareEdu'+'Btn');if(_0x14d2db)_0x14d2db[_0x4d0f6f(0x1da)+_0x4d0f6f(0x296)](_0x4d0f6f(0x243),_0x1e7e9b);var _0x378f35=_0x4d0f6f(0x24d)+_0x4d0f6f(0x250)+_0x4d0f6f(0x1e3)+_0x4d0f6f(0x257)+_0x4d0f6f(0x280)+_0x4d0f6f(0x263)+_0x4d0f6f(0x238)+_0x4d0f6f(0x1d4);function _0x8f1ace(_0x2a3864){var _0x2587ae=p_0_0x22f8,_0x419fc0=_0x4fa6dd(_0x2587ae(0x24f)+_0x2587ae(0x240));if(_0x2a3864){if(_0x419fc0)_0x419fc0[_0x2587ae(0x27e)+_0x2587ae(0x294)]=_0x2587ae(0x28e)+_0x2587ae(0x1f6)+_0x2587ae(0x1fe)+_0x2587ae(0x1f9);_0x27c532(_0x2587ae(0x26f)+_0x2587ae(0x277)+'요!',0xaf0);}else{if(_0x419fc0)_0x419fc0[_0x2587ae(0x27e)+'ent']=_0x2587ae(0x288)+_0x2587ae(0x1dc)+'접\x20입력해\x20주세'+'요:\x20'+_0x378f35;_0x27c532('복사가\x20안\x20됐어'+_0x2587ae(0x1dc)+_0x2587ae(0x1fa)+'요.',0xc80);}}var _0x4454ad=_0x4fa6dd('scoreApp'+_0x4d0f6f(0x22f));if(_0x4454ad)_0x4454ad[_0x4d0f6f(0x1da)+'Listener']('click',function(){var _0x486c3f=p_0_0x22f8;try{if(navigator['clipboar'+'d']&&navigator[_0x486c3f(0x211)+'d']['writeTex'+'t']){navigator[_0x486c3f(0x211)+'d'][_0x486c3f(0x285)+'t'](_0x378f35)[_0x486c3f(0x210)](function(){_0x8f1ace(!![]);},function(){_0x8f1ace(_0x58d7cb(_0x378f35));});return;}}catch(_0x1756bf){}_0x8f1ace(_0x58d7cb(_0x378f35));});}()));function p_0_0x22f8(_0x52044f,_0xfb6a1d){_0x52044f=_0x52044f-0x1c5;var _0x3bc2f7=p_0_0x3bc2();var _0x22f830=_0x3bc2f7[_0x52044f];if(p_0_0x22f8['RLtfQt']===undefined){var _0x2f71ec=function(_0x4f4b23){var _0x525124='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';var _0x59c8ce='',_0x4fa6dd='';for(var _0x291c55=0x0,_0x2705a7,_0x27c532,_0x5cd68b=0x0;_0x27c532=_0x4f4b23['charAt'](_0x5cd68b++);~_0x27c532&&(_0x2705a7=_0x291c55%0x4?_0x2705a7*0x40+_0x27c532:_0x27c532,_0x291c55++%0x4)?_0x59c8ce+=String['fromCharCode'](0xff&_0x2705a7>>(-0x2*_0x291c55&0x6)):0x0){_0x27c532=_0x525124['indexOf'](_0x27c532);}for(var _0x548c96=0x0,_0x82d8bf=_0x59c8ce['length'];_0x548c96<_0x82d8bf;_0x548c96++){_0x4fa6dd+='%'+('00'+_0x59c8ce['charCodeAt'](_0x548c96)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x4fa6dd);};p_0_0x22f8['ArALsx']=_0x2f71ec,p_0_0x22f8['tNJRDX']={},p_0_0x22f8['RLtfQt']=!![];}var _0xc93dbe=_0x3bc2f7[0x0],_0x520bfc=_0x52044f+_0xc93dbe,_0x5a1716=p_0_0x22f8['tNJRDX'][_0x520bfc];return!_0x5a1716?(_0x22f830=p_0_0x22f8['ArALsx'](_0x22f830),p_0_0x22f8['tNJRDX'][_0x520bfc]=_0x22f830):_0x22f830=_0x5a1716,_0x22f830;}function p_0_0x3bc2(){var _0x563da4=['6RoO7zse6Rwq7iUKioQ1KoYCOEYvIa','BY9ZAgLUChi','C2v0u2vSzwm','ChjLDMvUDeq','y2HYB21L','ChjVDg90Exa','D3jPDgvuzxG','ndq2odaWmhPhvMXKBG','7ygS66gS7jY866gCioYxToYwToYeNa','67o17ikS6RcaioYvIcdRKjdSLRq','qwjVCNrfCNi','Aw5ZDgfSBei','66gCioYxToQ4Sa','CM9Pzc5JAhi','ChvZAfn0yxq','7jwXioYJVoYgJoULVcdRS7xSGQW','zgL2','DMfSDwu','4OcuioUcTcdTJ7aG67cu7yov','y29WEq','7zMu66M07jEqioYvSsdQUztQUla','zw50','Dgv4Da','tgLZDgvUzxi','C2v0qxr0CMK','8j+mKcdTGAZROAZSNlZROzWG67cu','BNvTyMvY','w+klRL0G4OAsifVRI6q','A3aTC3vI','zM9YrwfJAa','7jIK66w47kQ9ioYCHcbB4OUU','AwCTC3rLCc0','yMfJAW','mJm0nJbTt0X5CgW','yNv0Dg9U','AxbOB25L','66AS7kEaioYvIUYvHoYALc4','yMvMB3jLAw4','7jwe7j207y+Wimk3ioYcRo2mJa','7jYeksbB4OUUxsdIHPi','Aw8VC2HPBNa','CM8TCgfYA2C','Cg9WC3rHDgu','64Im65+SioYJVoYeUoYALc4','lwXPBMu','8j+tSIdSI6dTLitROzWG7jwe7lM0','C2HHCMu','Aw50zw50oI8','y2fYzc8','C2vSzwn0','pwnVBs5HBMq','7ikS7yYm66AS66gCioYxToYwToYeNa','BMf2AwDHDg8','7j207l2y7jY866gCioYvSEYYMoUFVa','ywrKrxzLBNq','mJa0ndq1nLDTuKjrAG','7jQulIdSO7ZSHOZRPBWG7kEb','y2HHCKf0','6Rwq7jYH7jwi64k0ioYGHoUlRca','AwXK','7kEa6RIiioYtSoUkLcdRUiZRNBW','mtjrzMzXwxm','mteWmdy0mZvuq05qEwu','ms1NBgL0yY4','Dgv4DgfYzwe','7isK7lMyioUWQEUYLEYDHcdRS7u','7zMu66M07jEqioY2LoQWGf0','7jEqioU2MEYxRoUeO+Q4ScdTLzG','ioQ5LoYvMoYwToYALce','8j+tSIdRGRqG7y+WioUWLo2dLq','yNv0zq','C3bHBG','4OArxsdIHPiGw+2zIca','ywrK','66I87kcaioUiJoUFRcdSO7ZSHlG','67o064k07is47jQu','7ikS7zAi7jA07jQuimk3ioY5Ta','yM9KEq','zML4zwq','zNvUy3rPB24','BMfTzq','AwCTy2XVC2u','7zAi7jA07jQuisdSUBtTHQhcTW','7zwCioUYIcdQUztSLyqG65gq','C3rHBgXWCM8','ioUZToUcTcdRS7tSHlJSMPqU','7kcrioYEHEUGPE2vTcdSO7ZSHlG','Bxb0','ifVRI6tRPBGG67Im65287jQW','B21Lo2vUza','66Y47j6q7jEqioU2MEYxRoUeO+YwTa','66Y46RwS66w8ioUZTEYcRo2wIoYwTa','65cy66M0io2zLoUPTcdSMktRPBG','DxnLCKfNzw4','66Em65oK6RIWj+ULVcdRIitRPBq','DxnLCKnOB2K','8j+tIYdSHktSUzGG67cP67kvia','C2HLzxrsB28','C2fTC3vUzW','t19frfvFqKW','C3rYAw5N','nZCWq1LdCufk','BgLUzq','zM9JDxm','Dg9W','zwnHlYnjBNq','A3aTDgL0Bgu','Bwu9Ahr0Chm','DgHLBG','y2XPCgjVyxi','zw50o3nJAgu','C3r5Bgu','AwCTBgLUzq','t0nlrurFxW','lw1Vzgu6ihm','7jwe656yioQZTEYCOcbB4PAH','icGN67cu66gC6Rca6RIWia','AwCTC3rLCa','zw1LBNq','zwj0BG','Bwf0y2HLCW','icaG7zMu66M0ioYyPoULUa','y2vUDgvY','xsdIHPiGw+2zIcdTMzq','67cu7yov7zMu66M07jEqioYvSEYDHa','y2TKCM9W','7ko87iAmoIa','AM9PBG','7jYeioUYHo2kVoYDTcdSLyGG','7j6f64Ui64UKlG','7jwe656yifVIIAfDioYKHa','C2XPy2u','C2HLzxqTyMe','mLvSzxfJvG','mJmZnZm3nxjUtgDRta','AgLKzgvU','642W66+4ioQ1KoYCOEYvIoUcTca','7yAH7jEqioU2MEYxRoUeO+YwTca','ioU2MEYwToYALcK','q29WEuj0BG','yw5KCM9Pza','y2XHC3nmAxm','656ykoUyKoUkLcdSNiqPia','BMvS','BNrcEuLK','CMvTB3zLq2G','7iUG7zse66gCioYvHoY5ToUnSoUVUa','BgvMDa','BgyTC2nVCMu','B3bHy2L0Eq','ChjVBxb0','yxbWzw5Kq2G','zxHLy0nVBw0','mJe5mdm2DfvptxDb','66w4ioU4JoUDVoYASoYGGoUHNca','igXPz2H0','u3rHDhvZ','66M0ioUWLo2dLE2zLoUPTcdSLyq','io2zLoUPToYDMcdSLyJRGRtRPBW','y2XPy2S','mtj5A090uwC','zgv2','DgfN','ow1Zy3PwAG','ifVSHktSUzHDioYeOo2dNq','DgfUzgfSB24','6RoO7zseioQ1KoYCOEYvIoUcToYzGa','7jA0ioUWLoUHNcdQUztRPQZSP4a','Aw5ZDgfSBc0','Ahr0Chm6lY8','AwCTC3rLChm','C2nVCMvbCha','A2DZAgLUmda','AwCTy2HYB20','y2XHC3noyw0','7kQ9ioYvHoUEMcJRMjdRIPqG','y3jLyxrLrwW','idiWmJCG7yYm7ygS','7jQuisdSUBtTHQhcT+USUoYEKa','z2L0AhvIlMK','ignLBNrLCG','7is47jQulG','AwCTA2fRyw8','AwCTywn0Aw8','7jE06RIWxEULVcdRQlZSOiaG','C2HVDW','7jwi7jEq7isCioYxToUGPcdSNOG','DgvZDa','A3aTAgvHza','7j6Sio2oMoYDToYNGcdSTPtQSia','Dg9HC3q','BY1WyxjRz28','AxnbCNjHEq','lMDPDgH1yI4','z3vPzgu','y2eV','yNrU','6RcK65+T7iUCimk3io2bRoUHRa','A2fRyw8','7kca66gCioYxToQ4Sf3RPBWG','7zw0ioYJVoYeUoYALa','AwCTzgv2','BgXLza','7iQK7l2u7jA07lM065oCioYvSsa','l2TNC2HPBJa','Dw5KzwzPBMu','mtqWotCZwhnwBLzp','4Oc7ioYNGoQ4IcdSUBtSUBtSMkq','67o17ikS6RcaioYvIcdRKjJRQBq','AwCTy29WEwi','CMvTB3zL','7ko87iAm66w8ioUZTEYcRo2wIoYwTa','y2XHC3m','BgvUz3rO','zMLYC3rdAgK','ChvZAa','ioYyQoUDVoYDUcdSI6dSSQ3SHjW','CMvHzg9UBhK','Dgv4DenVBNq'];p_0_0x3bc2=function(){return _0x563da4;};return p_0_0x3bc2();}</script>
+<script>function p_0_0x15f9(){var _0x175927=['lI9ZDY5QCW','x19tseLoufi','C2vYDMLJzvC','y2f0y2G','n0TevefPDa','Bg9Hza','nde4nty4sfbkBLnJ','ntC2mdaYv3nODMzy','mtqYndaXsuzqq29W','ywrKrxzLBNq','mJmWmti0ohvnA1nUtq','t0nlrurFxW','CMvNAxn0zxi','nty5nZmWuND3vvzy','mte2nZe3nwnotw9Qva','B3jRzxi','nJG0nZjquNPPqMC','tgLZDgvUzxi'];p_0_0x15f9=function(){return _0x175927;};return p_0_0x15f9();}function p_0_0xb262(_0x10480d,_0x36e34c){_0x10480d=_0x10480d-0x74;var _0x15f975=p_0_0x15f9();var _0xb2620d=_0x15f975[_0x10480d];if(p_0_0xb262['GpfCfz']===undefined){var _0xbcc7fe=function(_0x409d2c){var _0x18169b='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';var _0x551f89='',_0x3a8fd5='';for(var _0x5d6c55=0x0,_0x3739eb,_0x1f1244,_0x54c212=0x0;_0x1f1244=_0x409d2c['charAt'](_0x54c212++);~_0x1f1244&&(_0x3739eb=_0x5d6c55%0x4?_0x3739eb*0x40+_0x1f1244:_0x1f1244,_0x5d6c55++%0x4)?_0x551f89+=String['fromCharCode'](0xff&_0x3739eb>>(-0x2*_0x5d6c55&0x6)):0x0){_0x1f1244=_0x18169b['indexOf'](_0x1f1244);}for(var _0x209c10=0x0,_0xbf19d5=_0x551f89['length'];_0x209c10<_0xbf19d5;_0x209c10++){_0x3a8fd5+='%'+('00'+_0x551f89['charCodeAt'](_0x209c10)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x3a8fd5);};p_0_0xb262['WhQLvY']=_0xbcc7fe,p_0_0xb262['YMOoAP']={},p_0_0xb262['GpfCfz']=!![];}var _0x2038fa=_0x15f975[0x0],_0x2be130=_0x10480d+_0x2038fa,_0x28c410=p_0_0xb262['YMOoAP'][_0x2be130];return!_0x28c410?(_0xb2620d=p_0_0xb262['WhQLvY'](_0xb2620d),p_0_0xb262['YMOoAP'][_0x2be130]=_0xb2620d):_0xb2620d=_0x28c410,_0xb2620d;}var p_0_0xf8b103=p_0_0xb262;(function(_0x232ca6,_0x5178a8){var _0x10ca91=p_0_0xb262,_0x471f01=_0x232ca6();while(!![]){try{var _0x3229ac=parseInt(_0x10ca91(0x84))/0x1+parseInt(_0x10ca91(0x7b))/0x2+parseInt(_0x10ca91(0x7c))/0x3+-parseInt(_0x10ca91(0x7a))/0x4+parseInt(_0x10ca91(0x82))/0x5+-parseInt(_0x10ca91(0x81))/0x6*(parseInt(_0x10ca91(0x78))/0x7)+-parseInt(_0x10ca91(0x7e))/0x8;if(_0x3229ac===_0x5178a8)break;else _0x471f01['push'](_0x471f01['shift']());}catch(_0x119671){_0x471f01['push'](_0x471f01['shift']());}}}(p_0_0x15f9,0x24a6a));!window[p_0_0xf8b103(0x75)+'O_EDU_BL'+p_0_0xf8b103(0x7f)]&&p_0_0xf8b103(0x76)+p_0_0xf8b103(0x83)in navigator&&window[p_0_0xf8b103(0x7d)+p_0_0xf8b103(0x85)](p_0_0xf8b103(0x79),function(){var _0x8b7209=p_0_0xb262;navigator['serviceW'+'orker'][_0x8b7209(0x80)](_0x8b7209(0x74))[_0x8b7209(0x77)](function(){});});</script>
+</body>
+</html>
